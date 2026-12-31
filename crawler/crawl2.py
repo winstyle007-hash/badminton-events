@@ -36,6 +36,13 @@ def fetch_browser(url):
             pg.wait_for_timeout(2000)
             if "安全驗證" not in pg.content() and "Just a moment" not in pg.content():break
         pg.wait_for_timeout(3000)
+        if "matches.html" in url:  # 點篩選: 報名中 + 羽球
+            for label in ("報名中","羽球"):
+                try:
+                    pg.get_by_text(label,exact=True).first.click(timeout=5000)
+                    pg.wait_for_timeout(3000)
+                except Exception as e:print("click fail",label,e,flush=True)
+            pg.wait_for_timeout(3000)
         return pg.content()
     finally:pg.close()
 def fetch(url):
