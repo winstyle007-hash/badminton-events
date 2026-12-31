@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:09+08:00",
+  "updatedAt": "2026-12-31T18:14+08:00",
   "events": [
     {
       "city": "高雄",
@@ -245,7 +245,7 @@
       "url": "https://www.ctb.org.tw/upload/files/115年「永康盃」國小羽球錦標賽競賽規程.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     },
     {
       "city": "彰化",
@@ -265,7 +265,7 @@
       "url": "https://www.ctb.org.tw/upload/files/2026第三屆囿際未來之星盃羽球錦標賽競賽規程.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     },
     {
       "city": "宜蘭",
@@ -292,7 +292,7 @@
       "url": "https://www.ctb.org.tw/upload/files/BWF 2026亞洲壯年羽球錦標賽羽球代表隊選拔賽_名單資料_V3.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     },
     {
       "city": "新北",
@@ -319,7 +319,7 @@
       "url": "https://www.ctb.org.tw/upload/files/114年新北市城市夏季盃羽球錦標賽競賽規程0814.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     },
     {
       "city": "新北",
@@ -346,7 +346,7 @@
       "url": "https://www.ctb.org.tw/upload/files/113年新北市城市夏季盃全國羽球錦標賽競賽規程.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     }
   ],
   "ended": []
