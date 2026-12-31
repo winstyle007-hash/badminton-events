@@ -26,11 +26,16 @@ def fetch_browser(url):
     from playwright.sync_api import sync_playwright
     if _browser is None:
         _pw=sync_playwright().start()
-        try:_browser=_pw.chromium.launch(channel="msedge",headless=True)
-        except Exception:_browser=_pw.chromium.launch(headless=True)
+        args=["--disable-blink-features=AutomationControlled"]
+        try:_browser=_pw.chromium.launch(channel="msedge",headless=False,args=args)
+        except Exception:_browser=_pw.chromium.launch(headless=False,args=args)
     pg=_browser.new_page(locale="zh-TW")
     try:
-        pg.goto(url,timeout=45000,wait_until="domcontentloaded");pg.wait_for_timeout(6000)
+        pg.goto(url,timeout=45000,wait_until="domcontentloaded")
+        for _ in range(15):  # 等 Cloudflare 驗證通過, 最多30秒
+            pg.wait_for_timeout(2000)
+            if "安全驗證" not in pg.content() and "Just a moment" not in pg.content():break
+        pg.wait_for_timeout(3000)
         return pg.content()
     finally:pg.close()
 def fetch(url):
@@ -92,8 +97,8 @@ def primary():
         except:continue
         for t,u in re.findall(r"\[([^\]]{6,80})\]\((https?://[^)\s]+)\)",html):
             if EVENT.search(t):p.out.append((u,clean(t)))
-        if source=="MY Livescore":
-            txt=clean(html);print("DEBUG MY text",txt[:600],flush=True)
+        if source in ("MY Livescore","中華民國羽球協會"):
+            txt=clean(html);print("DEBUG",source,"text",txt[:600],flush=True)
             for t in re.findall(r"([^\s，。|]{4,40}?(?:盃|錦標賽|公開賽|邀請賽|分齡賽))",txt):
                 if len(t)>=6:p.out.append((base,t))
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
