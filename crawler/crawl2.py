@@ -43,6 +43,13 @@ def fetch_browser(url):
             html=""
             for yr in ("2027年","2026年","2027","2026"):
                 if set_select(yr):pg.wait_for_timeout(3000);html+=pg.content();print("select year",yr,flush=True)
+            try:
+                dump=pg.evaluate("""()=>{const out=[];for(const el of document.querySelectorAll('*')){
+                  if(el.children.length===0&&el.textContent.trim()==='我要報名'){
+                    let n=el;for(let i=0;i<4&&n.parentElement;i++)n=n.parentElement;
+                    out.push(n.outerHTML.slice(0,800))}}return out.slice(0,3)}""")
+                for d in dump:print("DEBUG MY card-html",d,flush=True)
+            except Exception as e:print("dump fail",e,flush=True)
             return html or pg.content()
         return pg.content()
     finally:pg.close()
@@ -146,11 +153,14 @@ def primary():
         print("DEBUG",source,"link-titles",[(h[:60],t[:30]) for h,t in p.out if t][:25],flush=True)
         if source=="MY Livescore":
             signup=[urllib.parse.urljoin(base,h) for h,t in p.out if "我要報名" in t or "賽事連結" in t]
+            opids=list(dict.fromkeys(re.findall(r"opid[=\"':\s]+(\d{4,})",html)))
+            print("DEBUG MY opids",opids[:20],flush=True)
             pat=re.compile(r"(臺北市|新北市|基隆市|桃園市|新竹市|新竹縣|苗栗縣|臺中市|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|臺南市|高雄市|屏東縣|宜蘭縣|花蓮縣|臺東縣|澎湖縣|金門縣|連江縣)\s+羽球\s+(.+?)\s+我要報名")
             for i,(city,title) in enumerate(pat.findall(txt)):
                 title=title.strip()
                 if any(k in title for k in BAD+INTL):continue
-                url=signup[i] if i<len(signup) else base
+                url=(f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids)
+                     else signup[i] if i<len(signup) else base)
                 e=make(title,url,city+" "+title,source)
                 if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
             print("DEBUG MY text-events",len(found),flush=True)
