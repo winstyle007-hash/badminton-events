@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:28+08:00",
+  "updatedAt": "2026-12-31T14:35+08:00",
   "events": [
     {
       "city": "高雄",
@@ -239,16 +239,16 @@
       ],
       "organizer": "見簡章",
       "format": "見簡章",
-      "pdfUrl": "",
+      "pdfUrl": "https://www.ctb.org.tw/upload/files/115年「永康盃」國小羽球錦標賽競賽規程.pdf",
       "status": "報名中",
       "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
       "url": "https://www.ctb.org.tw/upload/files/115年「永康盃」國小羽球錦標賽競賽規程.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
-      "isNew": true
+      "isNew": false
     },
     {
-      "city": "屏東",
+      "city": "全國",
       "name": "2026第三屆國際未來之星盃羽球錦標賽",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
@@ -259,7 +259,7 @@
       "grades": [],
       "organizer": "見簡章",
       "format": "見簡章",
-      "pdfUrl": "",
+      "pdfUrl": "https://www.ctb.org.tw/upload/files/2026第三屆囿際未來之星盃羽球錦標賽競賽規程.pdf",
       "status": "報名中",
       "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
       "url": "https://www.ctb.org.tw/upload/files/2026第三屆囿際未來之星盃羽球錦標賽競賽規程.pdf",
