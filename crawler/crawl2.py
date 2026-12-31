@@ -91,7 +91,10 @@ def parse_dates(text):
         try:out.append(date(int(y)+1911,int(m),int(d)))
         except:pass
     return sorted(set(out))
+PLACE={"永康":"台南","鳳山":"高雄","中壢":"桃園","板橋":"新北","新莊":"新北","三重":"新北","豐原":"台中","員林":"彰化","斗六":"雲林","竹北":"新竹","頭份":"苗栗","羅東":"宜蘭","玉里":"花蓮","關山":"台東"}
 def city_of(text):
+    for k,v in PLACE.items():
+        if k in text:return v
     hits=[(text.find(c),c) for c in CITIES if c in text]
     return NORM.get(min(hits)[1],min(hits)[1]) if hits else "全國"
 def info_of(desc,source):
@@ -153,6 +156,20 @@ def make(name,url,desc,source,pdf=""):
      "format":format_of(text),"pdfUrl":pdf,
      "status":"已截止" if dl and dl<date.today() else ("即將截止" if dl and (dl-date.today()).days<=7 else "報名中"),
      "info":info_of(desc,source),"url":url,"source":source}
+
+def pdf_text(url):
+    url=urllib.parse.quote(url,safe=":/?&=#%")
+    req=urllib.request.Request(url,headers=HDR)
+    with urllib.request.urlopen(req,timeout=40,context=CTX) as r:data=r.read()
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        import subprocess,sys
+        subprocess.check_call([sys.executable,"-m","pip","install","-q","pypdf"])
+        from pypdf import PdfReader
+    import io
+    reader=PdfReader(io.BytesIO(data))
+    return clean(" ".join((pg.extract_text() or "") for pg in reader.pages[:10]))
 def primary():
     found={}
     for source,base in PRIMARY:
@@ -184,9 +201,15 @@ def primary():
                     try:
                         raw=fetch(detail_url);desc=city+" "+title+" "+clean(raw)[:15000]
                         ct=clean(raw);print("DEBUG MY detail",title[:20],ct[:200],flush=True)
-                        for kw in ("截止","報名期間","報名日期"):
-                            i=ct.find(kw)
-                            if i>=0:print("DEBUG MY deadline-seg",title[:20],ct[max(0,i-40):i+80],flush=True);break
+                        print("DEBUG MY detail2",title[:20],ct[200:700],flush=True)
+                        if url and url!=detail_url:
+                            try:
+                                st=clean(fetch(url))
+                                for kw in ("截止","報名期間","報名日期","報名時間"):
+                                    i=st.find(kw)
+                                    if i>=0:print("DEBUG MY signup-seg",title[:20],st[max(0,i-40):i+100],flush=True);break
+                                desc+=" "+st[:8000]
+                            except Exception as ex:print("MY signup skip",ex,flush=True)
                     except Exception as ex:print("MY detail skip",title[:20],ex,flush=True)
                 e=make(title,url,desc,source)
                 if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
@@ -206,6 +229,11 @@ def primary():
                 ym=re.search(r"(20\d{2})",title)
                 if ym and int(ym.group(1))<date.today().year:continue
                 desc="";pdf=url if url.lower().endswith(".pdf") else ""
+                if pdf:
+                    try:
+                        desc=pdf_text(url)[:15000]
+                        print("DEBUG PDF text",title[:20],desc[:300],flush=True)
+                    except Exception as e:print("pdf skip",url,e,flush=True)
                 if not pdf:
                     try:desc=clean(fetch(url))[:15000]
                     except Exception as e:print("detail skip",url,e,flush=True)
@@ -225,11 +253,13 @@ def primary():
             url=urllib.parse.urljoin(base,href)
             if urllib.parse.urlparse(url).path in ("","/"):continue
             if url.rstrip("/")==base.rstrip("/"):continue
-            desc="";pdf=""
+            desc="";pdf=url if url.lower().endswith(".pdf") else ""
             try:
-                raw=fetch(url);desc=clean(raw)[:15000]
-                m=re.search(r'href=["\']([^"\']+\.pdf[^"\']*)',raw,re.I)
-                if m:pdf=urllib.parse.urljoin(url,m.group(1))
+                if pdf:desc=pdf_text(url)[:15000]
+                else:
+                    raw=fetch(url);desc=clean(raw)[:15000]
+                    m=re.search(r'href=["\']([^"\']+\.pdf[^"\']*)',raw,re.I)
+                    if m:pdf=urllib.parse.urljoin(url,m.group(1))
             except Exception as e:print("detail skip",url,e,flush=True)
             if not any(k in title+desc for k in MUST):continue
             e=make(title,url,desc,source,pdf)
