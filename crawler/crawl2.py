@@ -176,6 +176,24 @@ def supplement(limit=9):
             e=make(title,link,desc,"輔助搜尋")
             if e: found[re.sub(r"\W","",title)]=e
     return found
+def enrich(events):
+    """沒日期的賽事: 用搜尋摘要擷取日期/縣市 (Google AI摘要無公開接口, 以Bing+Google News摘要替代)"""
+    for e in events:
+        if e["dateStart"]!="9999-12-31": continue
+        q=urllib.parse.quote(e["name"]+" 羽球 比賽日期")
+        text=""
+        for u in (f"https://www.bing.com/search?format=rss&q={q}",
+                  f"https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"):
+            try: text+=clean(fetch(u))+" "
+            except Exception as ex: print("enrich skip",e["name"],ex)
+        ds=[d for d in parse_dates(text) if d>=date.today()-timedelta(days=14)]
+        # 標題有年份時只取同年份日期, 避免抓到舊屆
+        ym=re.search(r"(20\d{2})",e["name"])
+        if ym: ds=[d for d in ds if d.year==int(ym.group(1))] or ds
+        if ds:
+            e["dateStart"]=ds[0].isoformat(); e["dateText"]=ds[0].strftime("%Y/%m/%d")+" 起（搜尋摘要，詳見簡章）"
+            print("enrich date",e["name"],e["dateStart"])
+        if e["city"]=="全國": e["city"]=city_of(text)
 def main():
     root=Path(__file__).resolve().parent.parent; p=root/"events.json"; old=[]
     if p.exists():
@@ -187,6 +205,7 @@ def main():
     for e in old+list(supp.values())+list(main_src.values()):  # 主來源最後覆蓋同名輔助
         uniq[re.sub(r"\W","",e["name"])]=e
     events=sorted(uniq.values(),key=lambda e:e["dateStart"])
+    enrich(events)
     p.write_text(json.dumps({"updatedAt":datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="minutes"),"events":events},ensure_ascii=False,indent=2),"utf-8")
     print("events:",len(events))
 if __name__=="__main__": main()
