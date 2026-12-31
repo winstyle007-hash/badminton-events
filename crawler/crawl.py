@@ -32,8 +32,10 @@ def _get(url):
 def fetch(url):
     try: return _get(url)
     except Exception:
-        for proxy in ("https://api.allorigins.win/raw?url="+urllib.parse.quote(url,safe=""),
-                      "https://api.codetabs.com/v1/proxy?quest="+urllib.parse.quote(url,safe="")):
+        u=urllib.parse.urlparse(url)
+        for proxy in ("https://corsproxy.io/?url="+urllib.parse.quote(url,safe=""),
+                      "https://api.allorigins.win/raw?url="+urllib.parse.quote(url,safe=""),
+                      f"https://{u.hostname.replace('.','-')}.translate.goog{u.path or '/'}?_x_tr_sl=auto&_x_tr_tl=zh-TW"):
             try: return _get(proxy)
             except Exception: continue
         raise
@@ -75,8 +77,11 @@ def make(name,url,desc,source):
       "deadline":dl.isoformat() if dl else "9999-12-31","fee":"見簡章","venue":"見簡章",
       "info":(desc[:120] or f"來源：{source}，組別與規程以簡章為準。"),"url":url,"source":source}
 def primary():
-    found={}
-    for source,base in PRIMARY:
+    found={}; queue=list(PRIMARY); seen=set(); depth={}
+    while queue:
+        source,base=queue.pop(0)
+        if base in seen: continue
+        seen.add(base)
         try: html=fetch(base)
         except Exception as e: print("primary skip",base,e); continue
         p=Links()
@@ -88,6 +93,14 @@ def primary():
         for t in re.findall(r'"(?:name|title|eventName)"\s*:\s*"([^"]{6,80})"',html):
             t=clean(t)
             if EVENT.search(t): p.out.append((base,t))
+        if depth.get(base,0)==0:  # 首頁往下鑽: 賽事/國內/競賽 子頁面 (每站最多6個)
+            n=0
+            for h,t in p.out:
+                if n>=6: break
+                if any(k in t for k in ["國內賽事","賽事資訊","競賽資訊","全國賽事","國小盃","賽事公告"]) and not any(k in t for k in INTL):
+                    u2=urllib.parse.urljoin(base,h)
+                    if u2 not in seen and urllib.parse.urlparse(u2).hostname==urllib.parse.urlparse(base).hostname:
+                        queue.append((source,u2)); depth[u2]=1; n+=1
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8])
         for href,title in p.out:
