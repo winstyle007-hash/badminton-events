@@ -2,37 +2,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <meta name="theme-color" content="#e52521"><link rel="manifest" href="manifest.json">
 <title>全台國小羽球賽事情報網｜史努比手機版</title>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#5c94fc;--red:#e52521;--yellow:#fbd000;--green:#43b047;--brown:#c84c0c;--ink:#111;--card:#fffdf5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:"Gaegu","Comic Sans MS","Noto Sans TC",sans-serif;background:var(--sky);color:var(--ink);margin:0;padding:12px 12px 92px;line-height:1.5}
+body{font-size:18px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--sky);color:var(--ink);margin:0;padding:12px 12px 92px;line-height:1.5}
 body::after{content:"🌱🌼🌱🌻🌱🌼🌱🌻🌱🌼🌱🌻🌱🌼🌱🌻🌱🌼🌱🌻🌱🌼🌱🌻🌱🌼";position:fixed;left:0;right:0;bottom:0;height:36px;background:linear-gradient(to bottom,#7ec850 0 12px,#5aa843 12px);border-top:3px solid var(--ink);z-index:10;font-size:18px;letter-spacing:6px;overflow:hidden;white-space:nowrap}
 .container{max-width:980px;margin:auto}
 header{text-align:center;margin-bottom:14px;background:var(--red);color:#fff;padding:14px 12px;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:18px}
-header h1{margin:0 0 4px;font-size:clamp(20px,5.2vw,30px);text-shadow:2px 2px 0 var(--ink)}
-header p{margin:0;font-size:13px;color:var(--yellow);text-shadow:1px 1px 0 var(--ink)}
+header h1{margin:0 0 4px;font-size:clamp(24px,6vw,36px);font-weight:900;letter-spacing:1px;text-shadow:2px 2px 0 var(--ink)}
+header p{margin:0;font-size:16px;font-weight:700;color:var(--yellow);text-shadow:1px 1px 0 var(--ink)}
 .controls{background:var(--yellow);padding:12px;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
 .filters{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
-.filters button{flex:0 0 auto;font-family:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:3px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;cursor:pointer}
+.filters button{flex:0 0 auto;font-family:inherit;font-size:17px;font-weight:700;min-height:50px;padding:8px 14px;border:3px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;cursor:pointer}
 .filters button.active{background:var(--green);color:#fff}
 .toolbar{display:flex;flex-direction:column;gap:8px}
-input,select{font-family:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:3px solid var(--ink);background:#fff;border-radius:12px}
-.count-bar{display:inline-block;background:var(--ink);color:#fff;padding:6px 12px;font-size:14px;margin-bottom:12px;border:2px solid #fff}
+input,select{font-family:inherit;font-size:18px;font-weight:700;min-height:52px;width:100%;padding:8px 12px;border:3px solid var(--ink);background:#fff;border-radius:12px}
+.count-bar{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;font-size:16px;font-weight:700;margin-bottom:12px;border:2px solid #fff}
 .count-bar span{color:var(--yellow)}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
-.card{background:var(--card);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:16px 14px 14px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.card{background:var(--card);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:20px 18px 18px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--red);border-bottom:3px solid var(--ink)}
 .badge-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.badge{border-radius:999px;font-size:13px;padding:3px 10px;background:var(--yellow);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.badge{border-radius:999px;font-size:15px;font-weight:900;padding:5px 12px;background:var(--yellow);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .badge.new{background:var(--red);color:#fff}.badge.soon{background:var(--red);color:#fff}
-.distance{font-size:12px;background:#e2e8f0;padding:3px 8px;border:2px solid var(--ink)}
-.card h3{margin:0 0 10px;font-size:18px;border-bottom:2px dashed var(--ink);padding-bottom:8px}
-.info-list{list-style:none;padding:0;margin:0 0 16px;font-size:15px;line-height:1.7}
-.deadline{background:var(--red);color:#fff;padding:1px 6px;border:2px solid var(--ink);font-size:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--green);color:#fff;text-decoration:none;padding:10px 14px;font-size:16px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-shadow:1.5px 1.5px 0 var(--ink)}
+.distance{font-size:14px;font-weight:700;background:#e2e8f0;padding:3px 8px;border:2px solid var(--ink)}
+.card h3{margin:0 0 12px;font-size:22px;font-weight:900;line-height:1.4;border-bottom:2px dashed var(--ink);padding-bottom:8px}
+.info-list{list-style:none;padding:0;margin:0 0 18px;font-size:18px;font-weight:500;line-height:1.9}.info-list strong{font-weight:900}
+.deadline{background:var(--red);color:#fff;padding:2px 8px;border:2px solid var(--ink);font-size:17px;font-weight:900;border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--green);color:#fff;text-decoration:none;padding:12px 14px;font-size:19px;font-weight:900;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-shadow:1.5px 1.5px 0 var(--ink)}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.btnrow a,.btnrow button{font-family:inherit;font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);text-decoration:none;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;padding:6px}
+.btnrow a,.btnrow button{font-family:inherit;font-size:16px;font-weight:700;min-height:50px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);text-decoration:none;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;padding:6px}
 .empty{text-align:center;background:var(--yellow);border:4px solid var(--ink);padding:36px 16px;grid-column:1/-1}
 .top-btn{position:fixed;right:14px;bottom:46px;width:46px;height:46px;background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:18px;z-index:20;display:none}
 .top-btn.show{display:block}
@@ -57,14 +57,27 @@ body[data-theme="father"]{--sky:#a9d6e5;--red:#014f86;--yellow:#e0fbfc;--green:#
 body[data-theme="moon"]{--sky:#14213d;--red:#fca311;--yellow:#ffe8a3;--green:#4361ee;--brown:#000814;--card:#fffaf0}
 body[data-theme="halloween"]{--sky:#3a0ca3;--red:#f72585;--yellow:#ff8500;--green:#7209b7;--brown:#10002b;--card:#fff4e6}
 body[data-theme="xmas"]{--sky:#0b3d2e;--red:#c1121f;--yellow:#fdf0d5;--green:#2d6a4f;--brown:#780000;--card:#fffdf5}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);text-align:center;padding:10px 4px}
+.stat b{display:block;font-size:26px;font-weight:900}.stat span{font-size:14px;font-weight:700}
+.banner{background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px;margin-bottom:12px;font-size:18px;font-weight:900;cursor:pointer;display:none}
+.skel{background:#e5e7eb;border:4px solid var(--ink);border-radius:18px;height:260px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.mapframe{width:100%;height:180px;border:3px solid var(--ink);border-radius:12px;margin-top:8px;display:none}
+.checklist{background:#fff8e1;border:3px dashed var(--ink);border-radius:12px;padding:12px;margin-top:8px;font-size:17px;line-height:1.9;display:none;text-align:left}
+.fontrow{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.fontrow button{font-family:inherit;font-size:16px;font-weight:900;min-height:44px;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
 </style></head><body><div class="container">
-<header><h1>🐾 全台國小羽球賽事情報網 🏠</h1><p id="subtitle">🐶 以台南為中心・距離近到遠</p><button class="theme-btn" id="themeBtn">🎨 換風格</button></header>
+<header><h1>🐾 全台國小羽球賽事情報網 🏠</h1><p id="subtitle">🐶 以台南為中心・距離近到遠</p><button class="theme-btn" id="themeBtn">🎨 換風格</button>
+<div class="fontrow"><button id="fontDown">A-</button><button id="fontUp">A+</button><button id="weeklyBtn">🖼 本週截止彙整圖</button></div></header>
+<div class="banner" id="banner"></div><div class="stats" id="stats"></div>
 <div class="controls">
 <div class="filters" id="f"><button class="active" data-r="全部">全部地區</button><button data-r="核心區">南高嘉屏</button><button data-r="雲林中部">雲林/中部</button><button data-r="北部">北部</button><button data-r="東部">東部</button><button data-r="離島">離島</button><button data-r="收藏">★ 我的收藏</button><button data-r="已結束">已結束</button></div>
 <div class="filters" id="gr"><button class="active" data-g="0">全部年級</button><button data-g="1">一年級</button><button data-g="2">二年級</button><button data-g="3">三年級</button><button data-g="4">四年級</button><button data-g="5">五年級</button><button data-g="6">六年級</button></div>
 <div class="toolbar"><input type="search" id="q" placeholder="搜尋賽事、縣市、場館或組別...">
 <select id="s"><option value="deadline">報名截止日由近到遠</option><option value="distance">距離台南由近到遠</option><option value="date">比賽日期由近到遠</option></select></div></div>
-<div class="count-bar" id="c">載入賽事中…</div><div class="grid" id="g"></div>
+<div class="count-bar" id="c">載入賽事中…</div><div class="grid" id="g"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 <p style="background:#fff;border:3px solid #111;padding:10px;font-size:13px">🤖 本站每日早上 06:30 自動抓取公開公告更新，過期賽事自動下架，費用與場地以簡章為準。手機瀏覽器選「加入主畫面」可變成 App 圖示。</p>
 </div><button class="top-btn" id="top">▲</button>
 <script>
@@ -159,16 +172,70 @@ function render(){
    <button data-ics="${i}">📅 加行事曆</button>
    <a href="https://line.me/R/share?text=${encodeURIComponent(e.name+" "+e.url)}" target="_blank" rel="noopener">💬 分享 LINE</a>
    ${e.pdfUrl?`<a href="${esc(e.pdfUrl)}" target="_blank" rel="noopener">📄 簡章 PDF</a>`:""}
+   <button data-map="${i}">🗺 地圖預覽</button><button data-check="${i}">✅ 報名清單</button>
+   <button data-img="${i}">🖼 分享圖</button>
+  </div><iframe class="mapframe" id="map${i}" loading="lazy"></iframe>
+  <div class="checklist" id="check${i}">✅ 報名檢查清單<br>☐ 確認年級組別：${esc(e.groups||"見簡章")}<br>☐ 準備大頭照／選手資料<br>☐ 確認費用：${esc(e.fee)}<br>☐ 截止日前完成報名：${esc(e.deadline.startsWith("9999")?"見簡章":e.deadline)}<br>☐ 比賽地點交通：${esc(e.venue)}<br>☐ 下載簡章確認賽制：${esc(e.format||"見簡章")}</div>
+  <div class="btnrow" style="display:none">
   </div></div>`).join("")
   :`<div class="empty">? 找不到符合條件的賽事，試試其他關鍵字吧 ?</div>`;
  g.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const n=b.dataset.fav;favs.has(n)?favs.delete(n):favs.add(n);localStorage.setItem("favs",JSON.stringify([...favs]));render()});
  g.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>ics(list[+b.dataset.ics]));
+ g.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.map],f=document.getElementById("map"+b.dataset.map);
+   f.src="https://www.google.com/maps?q="+encodeURIComponent(e.venue&&e.venue!=="見簡章"?e.venue:e.city)+"&output=embed";
+   f.style.display=f.style.display==="block"?"none":"block"});
+ g.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const f=document.getElementById("check"+b.dataset.check);
+   f.style.display=f.style.display==="block"?"none":"block"});
+ g.querySelectorAll("[data-img]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.img];
+   drawShare(e.name,[`📍 縣市：${e.city}`,`📅 比賽：${e.dateText}`,`⏰ 截止：${e.deadline.startsWith("9999")?"見簡章":e.deadline}`,
+   `🏟 場館：${e.venue}`,`👦 組別：${e.groups||"見簡章"}`,`💰 費用：${e.fee}`,`🔗 ${e.url}`],e.name+".png")});
 }
 document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{document.querySelector("#f .active").classList.remove("active");b.classList.add("active");region=b.dataset.r;render()});
 document.querySelectorAll("#gr button").forEach(b=>b.onclick=()=>{document.querySelector("#gr .active").classList.remove("active");b.classList.add("active");grade=+b.dataset.g;render()});
 q.oninput=render;s.onchange=render;
 addEventListener("scroll",()=>document.getElementById("top").classList.toggle("show",scrollY>260));
 document.getElementById("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
-fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];ended=d.ended||[];updated=(d.updatedAt||"").replace("T"," ");render()})
+
+let fontScale=+localStorage.getItem("fontScale")||100;
+function applyFont(){document.documentElement.style.fontSize=fontScale+"%";localStorage.setItem("fontScale",fontScale)}
+applyFont();
+document.getElementById("fontUp").onclick=()=>{fontScale=Math.min(130,fontScale+10);applyFont()};
+document.getElementById("fontDown").onclick=()=>{fontScale=Math.max(85,fontScale-10);applyFont()};
+function drawShare(title,lines,filename){
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d");
+ x.fillStyle="#aee2ff";x.fillRect(0,0,1080,1350);
+ x.fillStyle="#e63946";x.fillRect(40,40,1000,180);x.strokeStyle="#111";x.lineWidth=8;x.strokeRect(40,40,1000,180);
+ x.fillStyle="#fff";x.font="900 54px 'Noto Sans TC'";x.textAlign="center";
+ wrapText(x,title,540,115,920,64);
+ x.fillStyle="#fff";x.fillRect(40,260,1000,980);x.strokeRect(40,260,1000,980);
+ x.fillStyle="#111";x.font="700 44px 'Noto Sans TC'";x.textAlign="left";
+ let y=350;for(const ln of lines){y=wrapText(x,ln,90,y,900,58)+26;if(y>1180)break}
+ x.font="700 34px 'Noto Sans TC'";x.textAlign="center";x.fillText("全台國小羽球賽事情報網",540,1300);
+ const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=filename;a.click();
+}
+function wrapText(x,text,cx,y,maxW,lh){
+ const left=x.textAlign==="left";let line="";
+ for(const ch of text){if(x.measureText(line+ch).width>maxW){x.fillText(line,left?cx:cx,y);y+=lh;line=ch}else line+=ch}
+ if(line){x.fillText(line,cx,y);y+=lh}return y;
+}
+document.getElementById("weeklyBtn").onclick=()=>{
+ const soon=events.filter(e=>e.deadline&&!e.deadline.startsWith("9999")&&daysLeft(e.deadline)>=0&&daysLeft(e.deadline)<=14)
+  .sort((a,b)=>a.deadline.localeCompare(b.deadline));
+ drawShare("🏸 本週即將截止賽事",soon.length?soon.map(e=>`⏰ ${e.deadline} 截止｜${e.name}（${e.city}）`):["未來 14 天沒有即將截止的賽事"],"本週截止彙整.png");
+};
+function updateStats(){
+ const soon=events.filter(e=>e.deadline&&!e.deadline.startsWith("9999")&&daysLeft(e.deadline)>=0&&daysLeft(e.deadline)<=7);
+ const south=events.filter(e=>["台南","高雄","嘉義","屏東"].includes(e.city)).length;
+ document.getElementById("stats").innerHTML=
+  `<div class="stat"><b>${events.length}</b><span>總場數</span></div>
+   <div class="stat"><b>${events.filter(e=>e.status!=="已截止").length}</b><span>報名中</span></div>
+   <div class="stat"><b>${soon.length}</b><span>7天內截止</span></div>
+   <div class="stat"><b>${south}</b><span>南部場次</span></div>`;
+ const b=document.getElementById("banner");
+ if(soon.length){b.style.display="block";b.textContent=`⏰ 本週截止 ${soon.length} 場：${soon.map(e=>e.name).join("、")}（點我只看這些）`;
+  b.onclick=()=>{q.value="";region="全部";render();window.scrollTo({top:600,behavior:"smooth"})}; }
+ else b.style.display="none";
+}
+fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];ended=d.ended||[];updated=(d.updatedAt||"").replace("T"," ");updateStats();render()})
  .catch(()=>{c.textContent="讀不到 events.json，請確認已部署到 GitHub Pages";});
 </script></body></html>
