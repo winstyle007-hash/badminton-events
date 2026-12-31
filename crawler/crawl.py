@@ -84,6 +84,8 @@ def primary():
         for t in re.findall(r'"(?:name|title|eventName)"\s*:\s*"([^"]{6,80})"',html):
             t=clean(t)
             if EVENT.search(t): p.out.append((base,t))
+        cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
+        print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8])
         for href,title in p.out:
             if len(title)<6 or not EVENT.search(title): continue
             if any(k in title for k in BAD): continue
