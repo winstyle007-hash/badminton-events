@@ -161,11 +161,14 @@ def pdf_text(url):
     url=urllib.parse.quote(url,safe=":/?&=#%")
     req=urllib.request.Request(url,headers=HDR)
     with urllib.request.urlopen(req,timeout=40,context=CTX) as r:data=r.read()
+    import sys
+    vendor=str(Path(__file__).resolve().parent/"vendor")
+    if vendor not in sys.path:sys.path.insert(0,vendor)
     try:
         from pypdf import PdfReader
     except ImportError:
-        import subprocess,sys
-        subprocess.check_call([sys.executable,"-m","pip","install","-q","pypdf"])
+        import subprocess
+        subprocess.check_call([sys.executable,"-m","pip","install","-q","--target",vendor,"pypdf"])
         from pypdf import PdfReader
     import io
     reader=PdfReader(io.BytesIO(data))
