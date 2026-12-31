@@ -14,6 +14,8 @@ PRIMARY=[
  ("TBDA","https://www.tbda-sport.org.tw/events"),
  ("LAPGO","https://lapgo.com.tw/index"),
  ("競賽咖","https://www.racego.app/"),
+ ("競賽咖","https://racego.app/"),
+ ("MY Livescore","http://mylivescore.tw/"),
 ]
 QUERIES=["國小羽球錦標賽 報名 簡章","全國國小盃羽球 報名","台南 高雄 羽球錦標賽 國小 報名"]
 CITIES=["台南","臺南","高雄","嘉義","屏東","雲林","彰化","南投","台中","臺中","苗栗","新竹","桃園","新北","台北","臺北","基隆","台東","臺東","宜蘭","花蓮","澎湖","金門","馬祖"]
@@ -101,6 +103,8 @@ def primary():
                     u2=urllib.parse.urljoin(base,h)
                     if u2 not in seen and urllib.parse.urlparse(u2).hostname==urllib.parse.urlparse(base).hostname:
                         queue.append((source,u2)); depth[u2]=1; n+=1
+        for t in re.findall(r"\d{4}\s*-\s*\d{4}\s+([^\s<>]{6,45}?(?:錦標賽|排名賽|國小盃|團體賽))",clean(html)):
+            if EVENT.search(t): p.out.append((base,t))
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8])
         for href,title in p.out:
