@@ -172,26 +172,36 @@ def primary():
                 if any(k in title for k in BAD+INTL):continue
                 url=(signup[i] if i<len(signup) and signup[i] else
                      f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids) else base)
-                e=make(title,url,city+" "+title,source)
+                desc=city+" "+title
+                if url and "matches.html" not in url:
+                    try:
+                        raw=fetch(url);desc=city+" "+title+" "+clean(raw)[:15000]
+                        print("DEBUG MY detail",title[:20],clean(raw)[:200],flush=True)
+                    except Exception as ex:print("MY detail skip",title[:20],ex,flush=True)
+                e=make(title,url,desc,source)
                 if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
             print("DEBUG MY text-events",len(found),flush=True)
         if source=="中華民國羽球協會":
-            officials=[urllib.parse.urljoin(base,h) for h,t in p.out if "活動官網" in t]
-            titles=re.findall(r"((?:20\d{2}|1\d{2})[^&]{4,40}?(?:錦標賽|公開賽|分齡賽))\s*活動官網",txt)
-            for i,title in enumerate(titles):
-                title=title.strip()
+            rows=re.findall(r"<tr[^>]*>(.*?)</tr>",html,re.S|re.I)
+            n=0
+            for row in rows:
+                rtxt=clean(row)
+                m=re.search(r"((?:20\d{2}|1\d{2})[^&]{4,40}?(?:錦標賽|公開賽|分齡賽|聯賽))",rtxt)
+                if not m:continue
+                title=m.group(1).strip();n+=1
+                hrefs=re.findall(r'href=["\']([^"\']+)',row)
+                url=urllib.parse.urljoin(base,hrefs[-1]) if hrefs else base
                 if any(k in title for k in BAD):continue
                 if any(k in title for k in INTL) and "國小" not in title:continue
                 ym=re.search(r"(20\d{2})",title)
                 if ym and int(ym.group(1))<date.today().year:continue
-                url=officials[i] if i<len(officials) else base
                 desc=""
                 try:desc=clean(fetch(url))[:15000]
                 except Exception as e:print("detail skip",url,e,flush=True)
                 if not any(k in title+desc for k in MUST):continue
                 e=make(title,url,desc,source)
-                if e:found[re.sub(r"\W","",title)]=e
-            print("DEBUG CTB text-events",len(titles),flush=True)
+                if e:found[re.sub(r"\W","",title)]=e;print("DEBUG CTB kept",title,url,flush=True)
+            print("DEBUG CTB rows",n,flush=True)
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8],flush=True)
         for href,title in p.out:
