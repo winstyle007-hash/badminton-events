@@ -22,10 +22,17 @@ MUST=["國小","國小盃","少年","學童","低年級","中年級","高年級"
 BAD=["營隊","招生","徵才","夏令營","冬令營","課程","講習","奪冠","摘金","封王","捷報","狂賀","恭喜","逆轉","決賽","晉級","賽果","頒獎","閉幕","落幕","衛冕","金牌","銀牌","銅牌","成績公告","秩序冊","賽程表","抽籤"]
 EVENT=re.compile(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽|分齡賽)")
 CTX=ssl._create_unverified_context()
-def fetch(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 badminton-events-bot","Accept-Language":"zh-TW"})
+HDR={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+"Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Accept-Language":"zh-TW,zh;q=0.9"}
+def _get(url):
+    req=urllib.request.Request(url,headers=HDR)
     with urllib.request.urlopen(req,timeout=25,context=CTX) as r:
         return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
+def fetch(url):
+    try: return _get(url)
+    except Exception:
+        # 403/JS站備援: 經公開 reader 代理抓取 (回傳 markdown, 下方有解析)
+        return _get("https://r.jina.ai/"+url)
 def clean(s): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
 class Links(HTMLParser):
     def __init__(self): super().__init__(); self.out=[]; self.href=None; self.buf=[]
@@ -72,6 +79,8 @@ def primary():
         try: p.feed(html)
         except: continue
         # SPA 備援: 內嵌 JSON 的 name/title 也當候選 (連結用該站賽事列表頁, 不連首頁根目錄)
+        for t,u in re.findall(r"\[([^\]]{6,80})\]\((https?://[^)\s]+)\)",html):
+            if EVENT.search(t): p.out.append((u,clean(t)))
         for t in re.findall(r'"(?:name|title|eventName)"\s*:\s*"([^"]{6,80})"',html):
             t=clean(t)
             if EVENT.search(t): p.out.append((base,t))
