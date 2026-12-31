@@ -37,8 +37,28 @@ input,select{font-family:inherit;font-size:16px;min-height:44px;width:100%;paddi
 .top-btn{position:fixed;right:14px;bottom:46px;width:46px;height:46px;background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:18px;z-index:20;display:none}
 .top-btn.show{display:block}
 @media(min-width:680px){.filters{flex-wrap:wrap;overflow:visible}.toolbar{flex-direction:row}.toolbar input{flex:1}.toolbar select{width:auto}.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}}
+
+body[data-theme="mario"]{--sky:#5c94fc;--red:#e52521;--yellow:#fbd000;--green:#43b047;--brown:#c84c0c;--card:#fffdf5}
+body[data-theme="kirby"]{--sky:#ffd6e8;--red:#ff6b9d;--yellow:#fff3b0;--green:#ff8fab;--brown:#c9184a;--card:#fff5f8}
+body[data-theme="ocean"]{--sky:#48cae4;--red:#0077b6;--yellow:#caf0f8;--green:#00b4d8;--brown:#023e8a;--card:#f0fbff}
+body[data-theme="forest"]{--sky:#b7e4c7;--red:#2d6a4f;--yellow:#fefae0;--green:#40916c;--brown:#7f4f24;--card:#fbfff5}
+body[data-theme="night"]{--sky:#2b2d5c;--red:#7b2cbf;--yellow:#ffd60a;--green:#4361ee;--brown:#10002b;--card:#f3f0ff}
+body[data-theme="sunset"]{--sky:#ffb703;--red:#fb8500;--yellow:#ffe5d9;--green:#e85d04;--brown:#9d0208;--card:#fff8f0}
+body[data-theme="candy"]{--sky:#cdb4db;--red:#ffafcc;--yellow:#ffc8dd;--green:#a2d2ff;--brown:#bde0fe;--card:#ffffff}
+.theme-btn{margin-top:10px;font-family:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:3px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+
+body[data-theme="newyear"]{--sky:#1a1a40;--red:#d90429;--yellow:#ffd60a;--green:#ef233c;--brown:#8d0801;--card:#fff8e7}
+body[data-theme="lunar"]{--sky:#9d0208;--red:#dc2f02;--yellow:#ffba08;--green:#e85d04;--brown:#370617;--card:#fff3e0}
+body[data-theme="valentine"]{--sky:#ffc8dd;--red:#ff4d6d;--yellow:#fff0f3;--green:#ff758f;--brown:#a4133c;--card:#fff5f7}
+body[data-theme="children"]{--sky:#90e0ef;--red:#ff006e;--yellow:#ffea00;--green:#38b000;--brown:#8338ec;--card:#ffffff}
+body[data-theme="mother"]{--sky:#fbc4ab;--red:#e5989b;--yellow:#ffe5d9;--green:#b5838d;--brown:#6d6875;--card:#fff9f5}
+body[data-theme="dragon"]{--sky:#2a9d8f;--red:#e76f51;--yellow:#e9c46a;--green:#264653;--brown:#606c38;--card:#fefae0}
+body[data-theme="father"]{--sky:#a9d6e5;--red:#014f86;--yellow:#e0fbfc;--green:#2a6f97;--brown:#012a4a;--card:#f4faff}
+body[data-theme="moon"]{--sky:#14213d;--red:#fca311;--yellow:#ffe8a3;--green:#4361ee;--brown:#000814;--card:#fffaf0}
+body[data-theme="halloween"]{--sky:#3a0ca3;--red:#f72585;--yellow:#ff8500;--green:#7209b7;--brown:#10002b;--card:#fff4e6}
+body[data-theme="xmas"]{--sky:#0b3d2e;--red:#c1121f;--yellow:#fdf0d5;--green:#2d6a4f;--brown:#780000;--card:#fffdf5}
 </style></head><body><div class="container">
-<header><h1>★ 全台國小羽球賽事情報網 ★</h1><p>WORLD 1-1｜以台南為中心・距離近到遠</p></header>
+<header><h1>★ 全台國小羽球賽事情報網 ★</h1><p id="subtitle">WORLD 1-1｜以台南為中心・距離近到遠</p><button class="theme-btn" id="themeBtn">🎨 換風格</button></header>
 <div class="controls">
 <div class="filters" id="f"><button class="active" data-r="全部">全部地區</button><button data-r="核心區">南高嘉屏</button><button data-r="雲林中部">雲林/中部</button><button data-r="北部">北部</button><button data-r="東部">東部</button><button data-r="離島">離島</button><button data-r="收藏">★ 我的收藏</button><button data-r="已結束">已結束</button></div>
 <div class="filters" id="gr"><button class="active" data-g="0">全部年級</button><button data-g="1">一年級</button><button data-g="2">二年級</button><button data-g="3">三年級</button><button data-g="4">四年級</button><button data-g="5">五年級</button><button data-g="6">六年級</button></div>
@@ -48,6 +68,48 @@ input,select{font-family:inherit;font-size:16px;min-height:44px;width:100%;paddi
 <p style="background:#fff;border:3px solid #111;padding:10px;font-size:13px">🤖 本站每日早上 06:30 自動抓取公開公告更新，過期賽事自動下架，費用與場地以簡章為準。手機瀏覽器選「加入主畫面」可變成 App 圖示。</p>
 </div><button class="top-btn" id="top">▲</button>
 <script>
+const THEMES=[["mario","像素冒險"],["kirby","粉紅夢幻"],["ocean","海洋藍"],["forest","森林綠"],["night","夜空紫"],["sunset","夕陽橘"],["candy","糖果彩虹"]];
+const HOLIDAYS=[
+ ["newyear","🎆 元旦新年","01-01","01-01"],["valentine","💘 情人節","02-14","02-14"],
+ ["children","🎈 兒童節","04-03","04-04"],["father","👔 父親節","08-08","08-08"],
+ ["halloween","🎃 萬聖節","10-29","10-31"],["xmas","🎄 聖誕節","12-20","12-25"],
+ ["newyear","🎆 跨年夜","12-31","12-31"]];
+const LUNAR={"2026-02-17":"lunar","2027-02-06":"lunar","2028-01-26":"lunar",
+ "2026-06-19":"dragon","2027-06-09":"dragon","2028-05-28":"dragon",
+ "2026-09-25":"moon","2027-09-15":"moon","2028-10-03":"moon"};
+const LUNAR_NAME={lunar:"🧧 農曆新年",dragon:"🐉 端午節",moon:"🌕 中秋節"};
+function holidayOf(d){
+ const md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ for(const [key,name,a,b] of HOLIDAYS)if(md>=a&&md<=b)return[key,name];
+ for(const [date,key] of Object.entries(LUNAR)){
+   const diff=(d-new Date(date+"T00:00:00"))/864e5;
+   if(diff>=-3&&diff<=3)return[key,LUNAR_NAME[key]];
+ }
+ if(d.getMonth()===4&&d.getDay()===0&&d.getDate()>=8&&d.getDate()<=14)return["mother","💐 母親節"];
+ return null;
+}
+function applyTheme(i){
+ const hol=holidayOf(new Date());
+ if(hol&&i===null){
+   document.body.dataset.theme=hol[0];
+   document.getElementById("subtitle").textContent="WORLD 1-1｜"+hol[1]+"限定風格｜以台南為中心";
+   return;
+ }
+ document.body.dataset.theme=THEMES[i][0];
+ document.getElementById("subtitle").textContent="WORLD 1-1｜今日風格："+THEMES[i][1]+"｜以台南為中心";
+ localStorage.setItem("themeIdx",i);
+}
+(function(){
+ const today=new Date();const seed=today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate();
+ let idx=seed%THEMES.length;
+ const savedDay=localStorage.getItem("themeDay"),savedIdx=localStorage.getItem("themeIdx");
+ if(savedDay===today.toDateString()&&savedIdx!==null){idx=+savedIdx;applyTheme(idx);}
+ else if(holidayOf(today))applyTheme(null);
+ else applyTheme(idx);
+ document.getElementById("themeBtn").onclick=()=>{
+   idx=(idx+1)%THEMES.length;localStorage.setItem("themeDay",today.toDateString());applyTheme(idx);
+ };
+})();
 const P={"台南":1,"高雄":2,"嘉義":3,"屏東":4,"雲林":5,"彰化":6,"南投":7,"台中":8,"苗栗":9,"新竹":10,"桃園":11,"新北":12,"台北":13,"基隆":14,"台東":15,"宜蘭":16,"花蓮":17,"澎湖":18,"金門":19,"馬祖":20,"全國":21};
 const D={"台南":"在地（0–30 分鐘）","高雄":"約 40–60 分鐘","嘉義":"約 45–75 分鐘","屏東":"約 70–95 分鐘","雲林":"約 75–95 分鐘","彰化":"約 1.5–2 小時","南投":"約 1.5–2.2 小時","台中":"約 1.8–2.5 小時","苗栗":"約 2.3–2.8 小時","新竹":"約 2.8–3.2 小時","桃園":"約 3–3.5 小時","新北":"約 3.5–4 小時","台北":"約 3.5–4 小時","基隆":"約 4–4.5 小時","台東":"約 2.5–3.5 小時（南迴）","宜蘭":"約 4–5 小時","花蓮":"約 4.5–5.5 小時","澎湖":"離島（船／機）","金門":"離島（搭機）","馬祖":"離島（搭機）","全國":"見簡章"};
 const R={"台南":"核心區","高雄":"核心區","嘉義":"核心區","屏東":"核心區","雲林":"雲林中部","彰化":"雲林中部","南投":"雲林中部","台中":"雲林中部","苗栗":"雲林中部","新竹":"北部","桃園":"北部","新北":"北部","台北":"北部","基隆":"北部","台東":"東部","宜蘭":"東部","花蓮":"東部","澎湖":"離島","金門":"離島","馬祖":"離島","全國":"全部"};
