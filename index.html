@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#e52521"><link rel="manifest" href="manifest.json">
 <title>全台國小羽球賽事情報網｜馬力歐手機版</title>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
@@ -24,52 +25,88 @@ input,select{font-family:inherit;font-size:16px;min-height:44px;width:100%;paddi
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--red);border-bottom:3px solid var(--ink)}
 .badge-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .badge{font-size:13px;padding:3px 10px;background:var(--yellow);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.badge.new{background:var(--red);color:#fff}.badge.soon{background:var(--red);color:#fff}
 .distance{font-size:12px;background:#e2e8f0;padding:3px 8px;border:2px solid var(--ink)}
 .card h3{margin:0 0 10px;font-size:18px;border-bottom:2px dashed var(--ink);padding-bottom:8px}
 .info-list{list-style:none;padding:0;margin:0 0 16px;font-size:15px;line-height:1.7}
 .deadline{background:var(--red);color:#fff;padding:1px 6px;border:2px solid var(--ink);font-size:14px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--green);color:#fff;text-decoration:none;padding:10px 14px;font-size:16px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-shadow:1.5px 1.5px 0 var(--ink)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btnrow a,.btnrow button{font-family:inherit;font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);text-decoration:none;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;padding:6px}
 .empty{text-align:center;background:var(--yellow);border:4px solid var(--ink);padding:36px 16px;grid-column:1/-1}
 .top-btn{position:fixed;right:14px;bottom:46px;width:46px;height:46px;background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:18px;z-index:20;display:none}
 .top-btn.show{display:block}
 @media(min-width:680px){.filters{flex-wrap:wrap;overflow:visible}.toolbar{flex-direction:row}.toolbar input{flex:1}.toolbar select{width:auto}.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}}
 </style></head><body><div class="container">
 <header><h1>★ 全台國小羽球賽事情報網 ★</h1><p>WORLD 1-1｜以台南為中心・距離近到遠</p></header>
-<div class="controls"><div class="filters" id="f">
-<button class="active" data-r="全部">全部地區</button><button data-r="核心區">南高嘉屏</button><button data-r="雲林中部">雲林/中部</button><button data-r="北部">北部</button><button data-r="東部">東部</button><button data-r="離島">離島</button></div>
+<div class="controls">
+<div class="filters" id="f"><button class="active" data-r="全部">全部地區</button><button data-r="核心區">南高嘉屏</button><button data-r="雲林中部">雲林/中部</button><button data-r="北部">北部</button><button data-r="東部">東部</button><button data-r="離島">離島</button><button data-r="收藏">★ 我的收藏</button><button data-r="已結束">已結束</button></div>
+<div class="filters" id="gr"><button class="active" data-g="0">全部年級</button><button data-g="1">一年級</button><button data-g="2">二年級</button><button data-g="3">三年級</button><button data-g="4">四年級</button><button data-g="5">五年級</button><button data-g="6">六年級</button></div>
 <div class="toolbar"><input type="search" id="q" placeholder="搜尋賽事、縣市、場館或組別...">
-<select id="s"><option value="distance">距離台南由近到遠</option><option value="date">比賽日期由近到遠</option><option value="deadline">報名截止日由近到遠</option></select></div></div>
+<select id="s"><option value="deadline">報名截止日由近到遠</option><option value="distance">距離台南由近到遠</option><option value="date">比賽日期由近到遠</option></select></div></div>
 <div class="count-bar" id="c">載入賽事中…</div><div class="grid" id="g"></div>
-<p style="background:#fff;border:3px solid #111;padding:10px;font-size:13px">🤖 本站每日早上 06:30 自動抓取公開公告更新，過期賽事自動下架，費用與場地以簡章為準。</p>
+<p style="background:#fff;border:3px solid #111;padding:10px;font-size:13px">🤖 本站每日早上 06:30 自動抓取公開公告更新，過期賽事自動下架，費用與場地以簡章為準。手機瀏覽器選「加入主畫面」可變成 App 圖示。</p>
 </div><button class="top-btn" id="top">▲</button>
 <script>
 const P={"台南":1,"高雄":2,"嘉義":3,"屏東":4,"雲林":5,"彰化":6,"南投":7,"台中":8,"苗栗":9,"新竹":10,"桃園":11,"新北":12,"台北":13,"基隆":14,"台東":15,"宜蘭":16,"花蓮":17,"澎湖":18,"金門":19,"馬祖":20,"全國":21};
 const D={"台南":"在地（0–30 分鐘）","高雄":"約 40–60 分鐘","嘉義":"約 45–75 分鐘","屏東":"約 70–95 分鐘","雲林":"約 75–95 分鐘","彰化":"約 1.5–2 小時","南投":"約 1.5–2.2 小時","台中":"約 1.8–2.5 小時","苗栗":"約 2.3–2.8 小時","新竹":"約 2.8–3.2 小時","桃園":"約 3–3.5 小時","新北":"約 3.5–4 小時","台北":"約 3.5–4 小時","基隆":"約 4–4.5 小時","台東":"約 2.5–3.5 小時（南迴）","宜蘭":"約 4–5 小時","花蓮":"約 4.5–5.5 小時","澎湖":"離島（船／機）","金門":"離島（搭機）","馬祖":"離島（搭機）","全國":"見簡章"};
 const R={"台南":"核心區","高雄":"核心區","嘉義":"核心區","屏東":"核心區","雲林":"雲林中部","彰化":"雲林中部","南投":"雲林中部","台中":"雲林中部","苗栗":"雲林中部","新竹":"北部","桃園":"北部","新北":"北部","台北":"北部","基隆":"北部","台東":"東部","宜蘭":"東部","花蓮":"東部","澎湖":"離島","金門":"離島","馬祖":"離島","全國":"全部"};
-let events=[],region="全部",updated="";
+const COL={"台南":"#43b047","高雄":"#e52521","嘉義":"#fbd000","屏東":"#ff8c00","雲林":"#9b59b6","台中":"#2980b9","台北":"#5c94fc","新北":"#16a085","桃園":"#e91e63"};
+let events=[],ended=[],region="全部",grade=0,updated="";
+let favs=new Set(JSON.parse(localStorage.getItem("favs")||"[]"));
 const g=document.getElementById("g"),c=document.getElementById("c"),q=document.getElementById("q"),s=document.getElementById("s");
 const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const daysLeft=d=>Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5);
+function countdown(e){
+ if(!e.deadline||e.deadline.startsWith("9999"))return"見簡章";
+ const n=daysLeft(e.deadline),txt=e.deadline.replaceAll("-","/");
+ if(n<0)return`<span class="deadline">${txt} 已截止</span>`;
+ if(n===0)return`<span class="deadline">${txt} 今天截止！</span>`;
+ if(n<=7)return`<span class="deadline">${txt} 剩 ${n} 天</span>`;
+ return`${txt}（剩 ${n} 天）`;
+}
+function ics(e){
+ const d=(e.dateStart||"").replaceAll("-","");if(!d||d.startsWith("9999"))return alert("日期見簡章，無法加入行事曆");
+ const body=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+Date.now()+"@badminton","DTSTART;VALUE=DATE:"+d,"SUMMARY:"+e.name,"LOCATION:"+(e.venue||""),"DESCRIPTION:"+e.url,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download=e.name+".ics";a.click();
+}
 function render(){
  const kw=q.value.trim().toLowerCase();
- const list=events.filter(e=>region==="全部"||R[e.city]===region)
-  .filter(e=>(e.name+e.info+e.venue+e.city+e.fee).toLowerCase().includes(kw))
+ let src=region==="已結束"?ended:events;
+ const list=src.filter(e=>region==="全部"||region==="已結束"||(region==="收藏"?favs.has(e.name):R[e.city]===region))
+  .filter(e=>!grade||(e.grades||[]).includes(grade))
+  .filter(e=>(e.name+e.info+e.venue+e.city+e.fee+(e.groups||"")).toLowerCase().includes(kw))
   .sort((a,b)=>s.value==="date"?a.dateStart.localeCompare(b.dateStart):s.value==="deadline"?a.deadline.localeCompare(b.deadline):((P[a.city]??99)-(P[b.city]??99))||a.dateStart.localeCompare(b.dateStart));
  c.innerHTML=`STAGES × <span>${list.length}</span> 場賽事｜最後更新 ${esc(updated)}`;
- g.innerHTML=list.length?list.map(e=>`<div class="card"><div>
-  <div class="badge-row"><span class="badge">★ ${esc(e.city)}${e.source?"・"+esc(e.source):""}</span><span class="distance">${D[e.city]||"距離未設定"}</span></div>
+ g.innerHTML=list.length?list.map((e,i)=>`<div class="card"><div>
+  <div class="badge-row"><span class="badge" style="background:${COL[e.city]||"#fbd000"}">★ ${esc(e.city)}${e.source?"・"+esc(e.source):""}</span>
+  ${e.isNew?'<span class="badge new">NEW</span>':""}${e.status==="即將截止"?'<span class="badge soon">即將截止</span>':""}
+  <span class="distance">${D[e.city]||"距離未設定"}</span></div>
   <h3>${esc(e.name)}</h3><ul class="info-list">
   <li><strong>▶ 比賽日期：</strong>${esc(e.dateText)}</li>
-  <li><strong>▶ 報名截止：</strong>${e.deadline.startsWith("9999")?"見簡章":`<span class="deadline">${e.deadline.replaceAll("-","/")}</span>`}</li>
+  <li><strong>▶ 報名截止：</strong>${countdown(e)}</li>
+  <li><strong>▶ 參賽組別：</strong>${esc(e.groups||"見簡章")}</li>
   <li><strong>▶ 報名費用：</strong>${esc(e.fee)}</li>
   <li><strong>▶ 比賽地點：</strong>${esc(e.venue)}</li>
+  <li><strong>▶ 主辦／賽制：</strong>${esc(e.organizer||"見簡章")}／${esc(e.format||"見簡章")}</li>
   <li><strong>▶ 比賽資訊：</strong>${esc(e.info)}</li></ul></div>
-  <a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">PRESS START｜查看簡章與報名</a></div>`).join("")
+  <a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">PRESS START｜查看簡章與報名</a>
+  <div class="btnrow">
+   <button data-fav="${esc(e.name)}">${favs.has(e.name)?"★ 已收藏":"☆ 收藏"}</button>
+   <a href="https://www.google.com/maps/search/${encodeURIComponent((e.venue&&e.venue!=="見簡章"?e.venue:e.city))}" target="_blank" rel="noopener">🗺 地圖</a>
+   <button data-ics="${i}">📅 加行事曆</button>
+   <a href="https://line.me/R/share?text=${encodeURIComponent(e.name+" "+e.url)}" target="_blank" rel="noopener">💬 分享 LINE</a>
+   ${e.pdfUrl?`<a href="${esc(e.pdfUrl)}" target="_blank" rel="noopener">📄 簡章 PDF</a>`:""}
+  </div></div>`).join("")
   :`<div class="empty">? 找不到符合條件的賽事，試試其他關鍵字吧 ?</div>`;
+ g.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const n=b.dataset.fav;favs.has(n)?favs.delete(n):favs.add(n);localStorage.setItem("favs",JSON.stringify([...favs]));render()});
+ g.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>ics(list[+b.dataset.ics]));
 }
 document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{document.querySelector("#f .active").classList.remove("active");b.classList.add("active");region=b.dataset.r;render()});
+document.querySelectorAll("#gr button").forEach(b=>b.onclick=()=>{document.querySelector("#gr .active").classList.remove("active");b.classList.add("active");grade=+b.dataset.g;render()});
 q.oninput=render;s.onchange=render;
 addEventListener("scroll",()=>document.getElementById("top").classList.toggle("show",scrollY>260));
 document.getElementById("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
-fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];updated=(d.updatedAt||"").replace("T"," ");render()})
+fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];ended=d.ended||[];updated=(d.updatedAt||"").replace("T"," ");render()})
  .catch(()=>{c.textContent="讀不到 events.json，請確認已部署到 GitHub Pages";});
 </script></body></html>
