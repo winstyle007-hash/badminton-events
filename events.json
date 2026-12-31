@@ -1,0 +1,44 @@
+{
+  "updatedAt": "2026-12-31",
+  "events": [
+    {
+      "city": "高雄",
+      "name": "2027高雄市第20屆樹德超力盃全國羽球錦標賽",
+      "dateStart": "2027-01-23",
+      "dateText": "2027/01/23 - 2027/01/29（國小組 01/25-01/29）",
+      "deadline": "2026-11-20",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "國小組、國中組、高中職組。",
+      "url": "https://www.google.com/search?q=2027%E9%AB%98%E9%9B%84%E5%B8%82%E7%AC%AC20%E5%B1%86%E6%A8%B9%E5%BE%B7%E8%B6%85%E5%8A%9B%E7%9B%83",
+      "source": "精選",
+      "keep": true
+    },
+    {
+      "city": "台北",
+      "name": "2027第七屆一線入魂全國羽球錦標賽",
+      "dateStart": "2027-01-26",
+      "dateText": "2027/01/26 - 2027/01/31",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "臺北市體育館（紅館）7樓",
+      "info": "國小二至六年級組，可越級不可降級。",
+      "url": "https://goforone365.com",
+      "source": "精選",
+      "keep": true
+    },
+    {
+      "city": "台南",
+      "name": "2027府城羽鋒盃全國羽球公開分齡錦標賽",
+      "dateStart": "2027-02-20",
+      "dateText": "2027/02/20 - 2027/02/21",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "國立成功大學勝利校區體育室四樓羽球場",
+      "info": "含國小低年級組男單、女單，每位選手限報三項。",
+      "url": "https://www.google.com/search?q=2027%E5%BA%9C%E5%9F%8E%E7%BE%BD%E9%8B%92%E7%9B%83",
+      "source": "精選",
+      "keep": true
+    }
+  ]
+}
