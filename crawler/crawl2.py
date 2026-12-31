@@ -111,6 +111,8 @@ def venue_of(t):
     v=grab(t,["比賽地點","競賽地點","比賽場地","活動地點","地點"],50)
     if v and any(k in v for k in ["館","場","中心","學校","國小","國中","大學","體育"]):return v
     m=re.search(r"([\u4e00-\u9fff]{2,20}(?:體育館|羽球館|活動中心|體育場))",t)
+    if m:return m.group(1)
+    m=re.search(r"賽事連結\s+\S+\s+(\S{2,30})\s+20\d{2}-",t)
     return m.group(1) if m else "見簡章"
 def fee_of(t):
     parts=[]
@@ -145,7 +147,7 @@ def make(name,url,desc,source,pdf=""):
         ds=parse_dates(text[m.start():m.start()+90])
         if ds:dl=ds[-1]
     return {"city":city_of(text),"name":name[:80],"dateStart":start.isoformat() if start else "9999-12-31",
-     "dateText":start.strftime("%Y/%m/%d")+" 起（詳見簡章）" if start else "日期見簡章",
+     "dateText":(start.strftime("%Y/%m/%d")+(" - "+dates[-1].strftime("%Y/%m/%d") if len(dates)>1 and (dates[-1]-start).days<=14 else " 起")+"（詳見簡章）") if start else "日期見簡章",
      "deadline":dl.isoformat() if dl else "9999-12-31","fee":fee_of(text),"venue":venue_of(text),
      "groups":groups_of(text),"grades":grades_of(text),"organizer":grab(text,["主辦單位","主辦"],30) or "見簡章",
      "format":format_of(text),"pdfUrl":pdf,
@@ -181,7 +183,10 @@ def primary():
                 if detail_url and "matches.html" not in detail_url:
                     try:
                         raw=fetch(detail_url);desc=city+" "+title+" "+clean(raw)[:15000]
-                        print("DEBUG MY detail",title[:20],clean(raw)[:200],flush=True)
+                        ct=clean(raw);print("DEBUG MY detail",title[:20],ct[:200],flush=True)
+                        for kw in ("截止","報名期間","報名日期"):
+                            i=ct.find(kw)
+                            if i>=0:print("DEBUG MY deadline-seg",title[:20],ct[max(0,i-40):i+80],flush=True);break
                     except Exception as ex:print("MY detail skip",title[:20],ex,flush=True)
                 e=make(title,url,desc,source)
                 if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
