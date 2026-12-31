@@ -118,9 +118,10 @@ def grab(text,kws,stop=60):
     return ""
 def venue_of(t):
     v=grab(t,["比賽地點","競賽地點","比賽場地","活動地點","地點"],50)
-    if v and any(k in v for k in ["館","場","中心","學校","國小","國中","大學","體育"]):return v
+    if v and any(k in v for k in ["館","場","中心","學校","國小","國中","大學","體育"]):
+        return re.sub(r"(男子組|女子組|男單|女單|國小組|公開組).*$","",v)
     m=re.search(r"([\u4e00-\u9fff]{2,20}(?:體育館|羽球館|活動中心|體育場))",t)
-    if m:return m.group(1)
+    if m:return re.sub(r"(男子組|女子組|男單|女單|國小組|公開組).*$","",m.group(1))
     m=re.search(r"賽事連結\s+\S+\s+(\S{2,30})\s+20\d{2}-",t)
     return m.group(1) if m else "見簡章"
 def fee_of(t):
