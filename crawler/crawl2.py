@@ -143,6 +143,34 @@ def primary():
         txt=clean(html);print("DEBUG",source,"text",txt[:600],flush=True)
         urls=sorted(set(re.findall(r'(?:href|onclick|data-[a-z-]+)=["\']([^"\']{3,120})',html)))
         print("DEBUG",source,"url-patterns",[u for u in urls if any(k in u for k in ("match","event","detail","id=",".html",".asp"))][:20],flush=True)
+        print("DEBUG",source,"link-titles",[(h[:60],t[:30]) for h,t in p.out if t][:25],flush=True)
+        if source=="MY Livescore":
+            signup=[urllib.parse.urljoin(base,h) for h,t in p.out if "我要報名" in t or "賽事連結" in t]
+            pat=re.compile(r"(臺北市|新北市|基隆市|桃園市|新竹市|新竹縣|苗栗縣|臺中市|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|臺南市|高雄市|屏東縣|宜蘭縣|花蓮縣|臺東縣|澎湖縣|金門縣|連江縣)\s+羽球\s+(.+?)\s+我要報名")
+            for i,(city,title) in enumerate(pat.findall(txt)):
+                title=title.strip()
+                if any(k in title for k in BAD+INTL):continue
+                url=signup[i] if i<len(signup) else base
+                e=make(title,url,city+" "+title,source)
+                if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
+            print("DEBUG MY text-events",len(found),flush=True)
+        if source=="中華民國羽球協會":
+            officials=[urllib.parse.urljoin(base,h) for h,t in p.out if "活動官網" in t]
+            titles=re.findall(r"((?:20\d{2}|1\d{2})[^&]{4,40}?(?:錦標賽|公開賽|分齡賽))\s*活動官網",txt)
+            for i,title in enumerate(titles):
+                title=title.strip()
+                if any(k in title for k in BAD):continue
+                if any(k in title for k in INTL) and "國小" not in title:continue
+                ym=re.search(r"(20\d{2})",title)
+                if ym and int(ym.group(1))<date.today().year:continue
+                url=officials[i] if i<len(officials) else base
+                desc=""
+                try:desc=clean(fetch(url))[:15000]
+                except Exception as e:print("detail skip",url,e,flush=True)
+                if not any(k in title+desc for k in MUST):continue
+                e=make(title,url,desc,source)
+                if e:found[re.sub(r"\W","",title)]=e
+            print("DEBUG CTB text-events",len(titles),flush=True)
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8],flush=True)
         for href,title in p.out:
