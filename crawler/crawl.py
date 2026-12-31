@@ -12,7 +12,13 @@ QUERIES=["國小羽球錦標賽 報名","全國國小盃羽球","國小羽球 �
 CITIES=["台南","臺南","高雄","嘉義","屏東","雲林","彰化","南投","台中","臺中","苗栗","新竹","桃園","新北","台北","臺北","基隆","台東","臺東","宜蘭","花蓮","澎湖","金門","馬祖"]
 NORM={"臺南":"台南","臺中":"台中","臺北":"台北","臺東":"台東"}
 MUST=["國小","國小盃","少年羽球","學童","低年級","中年級","高年級","中小學"]
-BAD=["營隊","招生","徵才","夏令營","冬令營","體驗營","課程","教練培訓","裁判講習"]
+BAD=["營隊","招生","徵才","夏令營","冬令營","體驗營","課程","教練培訓","裁判講習",
+# 新聞稿排除: 已打完的賽果/慶賀類
+"奪冠","冠軍出爐","摘金","封王","封后","捷報","狂賀","恭喜","逆轉","力克","擊敗","不敵","落敗",
+"決賽","四強","晉級","淘汰","賽果","成績","名單出爐","頒獎","閉幕","落幕","圓滿","傳佳績","勇奪",
+"衛冕","二連霸","首奪","登頂","稱霸","奪金","奪銀","奪銅","金牌","銀牌","銅牌","讓二追三","直落二","直落三"]
+# 必須有報名/簡章訊號才收 (公告類), 純新聞沒有這些詞
+SIGNUP=["報名","簡章","規程","競賽規程","開放報名","即日起","截止","邀請賽","公開賽","錦標賽","盃","排名賽","選拔賽"]
 def fetch(url):
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 badminton-events-bot"})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read()
@@ -60,6 +66,9 @@ def main():
             text=title+" "+desc
             if "羽球" not in text or not any(k in text for k in MUST): continue
             if any(k in title for k in BAD): continue
+            if not any(k in text for k in SIGNUP): continue
+            # 標題要有賽事名詞, 避免一般羽球新聞
+            if not re.search(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽)",title): continue
             title=re.sub(r"\s*-\s*[^-]{2,20}$","",title)  # 去掉新聞來源尾巴
             key=hashlib.md5(re.sub(r"\W","",title).encode()).hexdigest()
             dates=parse_dates(text); dl=deadline_of(text,dates)
