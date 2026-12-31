@@ -1,5 +1,4 @@
 
-
 #!/usr/bin/env python3
 """主來源: MY Livescore賽事頁 / 中華羽協 ; 輔助搜尋最多9筆 -> events.json"""
 import urllib.request,urllib.parse,xml.etree.ElementTree as ET,re,json,ssl
@@ -7,12 +6,12 @@ from html.parser import HTMLParser
 from datetime import date,timedelta,datetime,timezone
 from pathlib import Path
 PRIMARY=[("MY Livescore","https://mylivescore.tw/matches.html"),
- ("中華民國羽球協會","https://www.ctb.org.tw/")]
+ ("中華民國羽球協會","https://www.ctb.org.tw/information.asp?id=227")]
 QUERIES=["國小羽球錦標賽 報名 簡章","全國國小盃羽球 報名","台南 高雄 羽球錦標賽 國小 報名"]
 CITIES=["台南","臺南","高雄","嘉義","屏東","雲林","彰化","南投","台中","臺中","苗栗","新竹","桃園","新北","台北","臺北","基隆","台東","臺東","宜蘭","花蓮","澎湖","金門","馬祖"]
 NORM={"臺南":"台南","臺中":"台中","臺北":"台北","臺東":"台東"}
 MUST=["國小","國小盃","少年","青少年","學童","低年級","中年級","高年級","中小學","分齡","U9","U11","U13","未來之星"]
-INTL=["SUPER","馬來西亞","印度","印尼","德國","全英","瑞士","法國","日本公開","韓國公開","中國公開","香港公開","泰國公開","亞洲羽球","世界巡迴","丹麥","加拿大公開","澳洲公開","西班牙"]
+INTL=["SUPER","馬來西亞","印度","印尼","德國","全英","瑞士","法國","日本公開","韓國公開","中國公開","香港公開","泰國公開","亞洲羽球","世界巡迴","丹麥","加拿大公開","澳洲公開","西班牙","荷蘭","捷克","亞洲團體","湯姆斯","優霸","蘇迪曼","BWF","世界羽球","奧運"]
 BAD=["營隊","招生","徵才","夏令營","冬令營","課程","講習","奪冠","摘金","封王","捷報","狂賀","恭喜","逆轉","決賽","晉級","賽果","頒獎","閉幕","落幕","衛冕","金牌","銀牌","銅牌","成績公告","秩序冊","賽程表","抽籤"]
 EVENT=re.compile(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽|分齡賽)")
 CTX=ssl._create_unverified_context()
@@ -93,6 +92,10 @@ def primary():
         except:continue
         for t,u in re.findall(r"\[([^\]]{6,80})\]\((https?://[^)\s]+)\)",html):
             if EVENT.search(t):p.out.append((u,clean(t)))
+        if source=="MY Livescore":
+            txt=clean(html);print("DEBUG MY text",txt[:600],flush=True)
+            for t in re.findall(r"([^\s，。|]{4,40}?(?:盃|錦標賽|公開賽|邀請賽|分齡賽))",txt):
+                if len(t)>=6:p.out.append((base,t))
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8],flush=True)
         for href,title in p.out:
@@ -107,7 +110,7 @@ def primary():
             desc=""
             try:desc=clean(fetch(url))[:15000]
             except Exception as e:print("detail skip",url,e,flush=True)
-            if desc and not any(k in title+desc for k in MUST):continue
+            if not any(k in title+desc for k in MUST):continue
             e=make(title,url,desc,source)
             if e:found[re.sub(r"\W","",title)]=e
         print(source,base,"cumulative",len(found),flush=True)
@@ -115,7 +118,7 @@ def primary():
 def supplement(limit=9):
     found={}
     for q in QUERIES:
-        url=f"https://news.google.com/rss/search?q={urllib.parse.quote(q+' when:180d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+        url=f"https://www.bing.com/search?format=rss&q={urllib.parse.quote(q)}"
         try:items=ET.fromstring(fetch(url).encode()).iter("item")
         except Exception as e:print("news skip",e,flush=True);continue
         for it in items:
@@ -157,4 +160,3 @@ def main():
     p.write_text(json.dumps({"updatedAt":datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="minutes"),"events":events},ensure_ascii=False,indent=2),"utf-8")
     print("events:",len(events),flush=True)
 if __name__=="__main__":main()
-
