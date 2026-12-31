@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:21+08:00",
+  "updatedAt": "2026-12-31T13:27+08:00",
   "events": [
     {
       "city": "高雄",
@@ -39,78 +39,6 @@
       "url": "https://www.google.com/search?q=2027%E5%BA%9C%E5%9F%8E%E7%BE%BD%E9%8B%92%E7%9B%83",
       "source": "精選",
       "keep": true
-    },
-    {
-      "city": "全國",
-      "name": "2026亞洲團體錦標賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfbadminton.com/tournament/5588/badminton-asia-team-championships-2026",
-      "source": "中華民國羽球協會"
-    },
-    {
-      "city": "高雄",
-      "name": "2026亞洲羽毛球錦標賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfbadminton.com/tournament/5688/bank-of-ningbo-badminton-asia-championships-2026/info",
-      "source": "中華民國羽球協會"
-    },
-    {
-      "city": "台北",
-      "name": "2026湯優盃",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfbadminton.com/tournament/5600/bwf-thomas-uber-cup-finals-2026/info",
-      "source": "中華民國羽球協會"
-    },
-    {
-      "city": "全國",
-      "name": "2026荷蘭公開賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfbadminton.com/tournament/5768/yonex-dutch-open-2026/results/podium",
-      "source": "中華民國羽球協會"
-    },
-    {
-      "city": "高雄",
-      "name": "2026北極公開賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5594/clash-of-clans-arctic-open-2026-powered-by-yonex/results/podium",
-      "source": "中華民國羽球協會"
-    },
-    {
-      "city": "全國",
-      "name": "2026捷克公開賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://bwfbadminton.com/tournament/5804/yonex-byd-czech-open-2026/results/podium",
-      "source": "中華民國羽球協會"
     }
   ]
 }
