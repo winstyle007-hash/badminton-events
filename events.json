@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:50+08:00",
+  "updatedAt": "2026-12-31T13:06+08:00",
   "events": [
     {
       "city": "高雄",
@@ -41,124 +41,184 @@
       "keep": true
     },
     {
-      "city": "全國",
-      "name": "從學童到樂齡族群！壢運盃羽球賽逾200人揮拍較勁",
+      "city": "高雄",
+      "name": "福爾摩沙盃 Formosa Cup",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "從學童到樂齡族群！壢運盃羽球賽逾200人揮拍較勁  中央社 CNA",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1RUU93VHo0eHFaYmMxZF9RZzBoa3NqU0EzMjZWYzMwU096RGpSRVpMVFg3TG5oYjdyZHk4ZmluR1JoWm1CVUZLcXFUQkNIOWRmUGNNQTV3?oc=5",
-      "source": "自動抓取"
+      "info": "國際福爾摩沙盃｜歷屆賽事與報名｜台灣羽球運動發展協會 載入中 協會賽事 福爾摩沙盃 Formosa Cup 未來之星盃 Future Star Cup 世界女王盃 World Queen Cup 最新消息 關於協會 理事長的話 Chairman’s message 理監事名單 B",
+      "url": "https://www.tbda-sport.org.tw/events/formosa",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠| 賽事",
+      "city": "高雄",
+      "name": "未來之星盃 Future Star Cup",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠| 賽事  太報 TaiSounds",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5IMjRQZFd0RUdyQWd3ZUZzRjJLSm1td0Z6UEI3TXBTdDRWcWVKTk1USVFWUUlSTmJSWTR1cXcyOHpRa1ltcVVlWnZ0aDJRZ2hWSXFBRzhDSlBKc25Hb3c?oc=5",
-      "source": "自動抓取"
+      "info": "國際未來之星盃｜歷屆賽事與報名｜台灣羽球運動發展協會 載入中 協會賽事 福爾摩沙盃 Formosa Cup 未來之星盃 Future Star Cup 世界女王盃 World Queen Cup 最新消息 關於協會 理事長的話 Chairman’s message 理監事名單 B",
+      "url": "https://www.tbda-sport.org.tw/events/future",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "文化國小羽球隊在115年全國國小盃奪得雙冠",
+      "city": "高雄",
+      "name": "世界女王盃 World Queen Cup",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "文化國小羽球隊在115年全國國小盃奪得雙冠  蕃新聞",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UWGM2NEFzNGFUNkNoUmVzYl9oS1F6Z1d5UHRWMWJ5OGJoWVdiR3dyMlhaa21FS1Z6VXhqS1FQN0o1ZHZmejFmZWZKd3BOZWFFWWc?oc=5",
-      "source": "自動抓取"
+      "info": "世界女王盃｜歷屆賽事與報名｜台灣羽球運動發展協會 載入中 協會賽事 福爾摩沙盃 Formosa Cup 未來之星盃 Future Star Cup 世界女王盃 World Queen Cup 最新消息 關於協會 理事長的話 Chairman’s message 理監事名單 Boa",
+      "url": "https://www.tbda-sport.org.tw/events/queen",
+      "source": "TBDA"
     },
     {
-      "city": "台南",
-      "name": "115年中小學羽球錦標賽 台南市立羽球館展開競技為期5天",
+      "city": "高雄",
+      "name": "國際福爾摩沙盃",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "115年中小學羽球錦標賽 台南市立羽球館展開競技為期5天  蕃新聞",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBMb1pDU2NXbjhKTTI3UVVKTEliTEozV1lPWlQ1c3VNOF9vR09sODlncGZwWlFxQ0M5Q3JvX2g4TEo1SGs5SjJXckdLMnFlSzlfemc?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "2026高飛羽球分齡公開賽U12男單朱泓叡奪國小組冠軍| 羽球",
+      "city": "高雄",
+      "name": "國際未來之星盃",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "2026高飛羽球分齡公開賽U12男單朱泓叡奪國小組冠軍| 羽球  太報 TaiSounds",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5IdFktUkltWEV6Q09Xc1hTaW9vMjdRUld5eU1sSVUxX0ZwS0NGVUJ4TkFCaVNsLWhwb3lnQVVObk85TWtpSUZYNmhadEpDTkhqamQ5QmtaaThITEw1b0E?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "羽球》115年第二次全國青年暨青少年羽球錦標賽7月14日開打 爭逐世青國手資格",
+      "city": "高雄",
+      "name": "2027 未來之星國際羽球錦標賽（基隆站）",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "羽球》115年第二次全國青年暨青少年羽球錦標賽7月14日開打 爭逐世青國手資格  Yahoo運動",
-      "url": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxQUzA1V1RxSUxFdUlnRnJYTzZQSHNRN0JINHRwMXFTWjNwdGxBTjJ2ZjBDaGtSVXNzYUpmT2NsZkFCVEVPUFA1Q29DXzl2b1drTTJRRFpmdHBGUEZMZ3pvLWYzMTlZcXJUQ09SMGJiUnJIMXFsdHBud29nX3h3enM2Y2hyVGs3b2ZZTUw3bkJ3cU1kbFM2cmpKcjk5S3Z1ZjdZdmJSdXBPY2JtaW5ORVNsT3Z6YTdOSmlDZmdXckNtVVVhRWRaYmhWMEQ5SWIwUTd4RUk4cW9jMFU4MWlGNUxmRWhqMEdPWXJBZDJUeU5LSXJDY1JRNTItOWk0cXkyZDhNNkdCVzBuaVhzYlMwQTl5ZjNtOVdNMTRTU0FIYnBYVGwxZ3ZjSC02U2xEYzFPTm1ibUR2R1dGTllqekVCTGk1bHNaZ0FvOXJDQmltYm90d1Uwem1aU1hlbXNmdUFfd1d0aUVSTnZwU2syQTZYdzBMMWhZbk5QZHNxRU9ROFFQRGItWjViMWEzTzJIQzNwOGVsbldZdUczNG1YODMtdHVhT3NXc2NPSDc3aDlLT2lsUmRoRG93aEdnMzNONm1zbDluZlJweTdqbm5OVE9sTkthM01rTjU4ZUo3d3FzYm1URnRHcnBRaEE?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠| 體育",
+      "city": "高雄",
+      "name": "馬光 2027 世界女王盃羽球錦標賽",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠| 體育  太報 TaiSounds",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16V0tCOTZQUFVZd1NaUEJGRGJjTmpua1dfN1g0eElMRzZnQy11MGVUZHA4LWxaNFRGNUVxSDZ6ekh1ZG1VcGJoNTl3anpuekQ4Z3Ixelpud3BodDJ5OUE?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠 | 太報",
+      "city": "高雄",
+      "name": "2026世界女王盃羽球錦標賽",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠 | 太報  LINE TODAY",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Ibkl0THB6bnVTdWRqVjVhM3Rma3ZLaDIwMzcyeHpCamVWWEZvRUhqS05ubDB2RlpITGQxSFowcjZUYWFEbzctTGdrdHk2NjRMQU1aNWF3?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠",
+      "city": "高雄",
+      "name": "2026 第三屆國際福爾摩沙盃羽球錦標賽",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "全國國小盃羽球錦標賽六年級男團「新王登基」 日新鳳凰摘冠  Yahoo運動",
-      "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxNeWJUYmhqOV9IbVdPR3JwWGplaW5nZU5FX0JqQWtaUzdpZ1dDdG9FXzQ0MEU0VWItcjB3OXNEWFBleUVDcFBsT3hGRUl2bkdEV0hhWG5ua1lqbHA1Si1OY25kazRTcGUteFlMNmRPcW4xQmZaamlyM3JXdFVHMVM4QVJqajYxZjZqNVh3UWp0SWFFTzFaNi1LRDRWWDNoRXJHeTFrUVA4Vzl4SHMyYUIteGVfRTk1Zm9sR3gycHFZaXZGSTNYSmwxM3Jyb0xWQzFiVElubHBrTjhzV2FGUXlSR2ZibkVMXzQ5R0xmdFVoYlZ1UDFrVFAyZXhKWkdFT0wtNkpVY05XbkhpVHhJV09KWnJmS3NYUmtyZjNZal81YXBWM0FkOUxpRDNMNTZxV0xNZlRMS0pQT3pxTlE2a3VhNEE1eVFYR0FpWkdUMVZYNDVXOTFyY2E5RFE4MnlWMmltdEJYTUR5N2paUE9FX0N6TWZMTzc4ZjRST0pPQVhQUm52eTZ5VTRHUnNOUQ?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     },
     {
-      "city": "全國",
-      "name": "從學童到樂齡族群！壢運盃羽球賽逾200人揮拍較勁- 生活新聞",
+      "city": "高雄",
+      "name": "2026 第三屆未來之星國際羽球錦標賽（台中站）",
       "dateStart": "9999-12-31",
       "dateText": "日期見簡章",
       "deadline": "9999-12-31",
       "fee": "見簡章",
       "venue": "見簡章",
-      "info": "從學童到樂齡族群！壢運盃羽球賽逾200人揮拍較勁- 生活新聞  PChome Online 新聞",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcjV2M3p1cWNDQlJuVkF3Q1JBZm1sT2JHZkRnNWNsX3N6WW9kNkplZ09oRkNONkcwcy1UQTRSV2ZWYmFFN1F2a3JXMENGYTRJZmFON1NleEV2TTVrZ1RRdXhTekxzT192UHNTMFRqS1FfM183TWNodFNyY2l1YkhMczkxa0w?oc=5",
-      "source": "自動抓取"
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
+    },
+    {
+      "city": "高雄",
+      "name": "2026 未來之星國際羽球錦標賽（高雄站）",
+      "dateStart": "9999-12-31",
+      "dateText": "日期見簡章",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
+    },
+    {
+      "city": "高雄",
+      "name": "2027 世界女王盃「女王寵愛計畫」抽獎活動",
+      "dateStart": "9999-12-31",
+      "dateText": "日期見簡章",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
+    },
+    {
+      "city": "高雄",
+      "name": "馬光 2027 世界女王盃羽球錦標賽 開放報名",
+      "dateStart": "9999-12-31",
+      "dateText": "日期見簡章",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
+    },
+    {
+      "city": "高雄",
+      "name": "2027 未來之星國際羽球錦標賽（基隆站）報名結果公布",
+      "dateStart": "9999-12-31",
+      "dateText": "日期見簡章",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
+    },
+    {
+      "city": "高雄",
+      "name": "2026 未來之星國際羽球錦標賽｜高雄站 正式開放報名！",
+      "dateStart": "9999-12-31",
+      "dateText": "日期見簡章",
+      "deadline": "9999-12-31",
+      "fee": "見簡章",
+      "venue": "見簡章",
+      "info": "組別、重要日期、成績與相簿。 國際福爾摩沙盃 協會的年度旗艦賽事。從 U9 小將到全國甲組與國手，從社會分齡雙打到親子、夫妻與縣市團體，各年齡與程度都能站上同一個舞台。 2026 第三屆國際福爾摩沙盃羽球錦標賽 2026 年 10 月 24 日（六）– 10 月 26 日（一） ",
+      "url": "https://www.tbda-sport.org.tw/events",
+      "source": "TBDA"
     }
   ]
 }
