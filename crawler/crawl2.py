@@ -41,16 +41,17 @@ def fetch_browser(url):
             def set_select(text):
                 return pg.evaluate("""(t)=>{for(const s of document.querySelectorAll('select')){for(const o of s.options){if(o.text.trim()===t){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));return true}}}return false}""",text)
             print("select 羽球",set_select("羽球"),flush=True);pg.wait_for_timeout(3000)
-            html="";signup_urls=[]
+            html="";signup_urls=[];info_urls=[]
             for yr in ("2027年","2026年"):
                 if not set_select(yr):continue
                 pg.wait_for_timeout(3000);html+=pg.content();print("select year",yr,flush=True)
-                btns=pg.get_by_text("我要報名",exact=True)
-                n=btns.count();print("DEBUG MY signup buttons",yr,n,flush=True)
-                for i in range(n):
+                for label,store in (("我要報名",signup_urls),("賽事連結",info_urls)):
+                 btns=pg.get_by_text(label,exact=True)
+                 n=btns.count();print("DEBUG MY buttons",label,yr,n,flush=True)
+                 for i in range(n):
                     url=""
                     try:
-                        btn=pg.get_by_text("我要報名",exact=True).nth(i)
+                        btn=pg.get_by_text(label,exact=True).nth(i)
                         try:
                             with pg.context.expect_page(timeout=6000) as pop:
                                 btn.click(timeout=5000)
@@ -60,8 +61,8 @@ def fetch_browser(url):
                             if "matches.html" not in pg.url:
                                 url=pg.url;pg.go_back();pg.wait_for_timeout(2500)
                     except Exception as e:print("signup click fail",yr,i,e,flush=True)
-                    signup_urls.append(url);print("DEBUG MY signup-url",yr,i,url,flush=True)
-            return html+"\n<!--SIGNUPURLS:"+json.dumps(signup_urls)+"-->"
+                    store.append(url);print("DEBUG MY",label,"url",yr,i,url,flush=True)
+            return html+"\n<!--SIGNUPURLS:"+json.dumps(signup_urls)+"--><!--INFOURLS:"+json.dumps(info_urls)+"-->"
         return pg.content()
     finally:pg.close()
 def fetch(url):
@@ -165,6 +166,8 @@ def primary():
         if source=="MY Livescore":
             m=re.search(r"<!--SIGNUPURLS:(.*?)-->",html,re.S)
             signup=json.loads(m.group(1)) if m else []
+            m=re.search(r"<!--INFOURLS:(.*?)-->",html,re.S)
+            infourls=json.loads(m.group(1)) if m else []
             opids=list(dict.fromkeys(re.findall(r"opid[=\"':\s]+(\d{4,})",html)))
             print("DEBUG MY opids",opids[:20],flush=True)
             pat=re.compile(r"(臺北市|新北市|基隆市|桃園市|新竹市|新竹縣|苗栗縣|臺中市|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|臺南市|高雄市|屏東縣|宜蘭縣|花蓮縣|臺東縣|澎湖縣|金門縣|連江縣)\s+羽球\s+(.+?)\s+我要報名")
@@ -174,9 +177,10 @@ def primary():
                 url=(signup[i] if i<len(signup) and signup[i] else
                      f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids) else base)
                 desc=city+" "+title
-                if url and "matches.html" not in url:
+                detail_url=infourls[i] if i<len(infourls) and infourls[i] else url
+                if detail_url and "matches.html" not in detail_url:
                     try:
-                        raw=fetch(url);desc=city+" "+title+" "+clean(raw)[:15000]
+                        raw=fetch(detail_url);desc=city+" "+title+" "+clean(raw)[:15000]
                         print("DEBUG MY detail",title[:20],clean(raw)[:200],flush=True)
                     except Exception as ex:print("MY detail skip",title[:20],ex,flush=True)
                 e=make(title,url,desc,source)
