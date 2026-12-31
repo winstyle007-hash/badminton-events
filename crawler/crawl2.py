@@ -18,8 +18,14 @@ HDR={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 
 def _get(url):
     url=urllib.parse.quote(url,safe=":/?&=#%")
     req=urllib.request.Request(url,headers=HDR)
-    with urllib.request.urlopen(req,timeout=25,context=CTX) as r:
-        return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
+    last=None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=60,context=CTX) as r:
+                return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
+        except Exception as e:
+            last=e;print("fetch retry",attempt+1,url,e,flush=True)
+    raise last
 _pw=None;_browser=None
 def fetch_browser(url):
     global _pw,_browser
@@ -173,11 +179,12 @@ def pdf_text(url):
     import io
     reader=PdfReader(io.BytesIO(data))
     return clean(" ".join((pg.extract_text() or "") for pg in reader.pages[:10]))
+FAILED_SOURCES=set()
 def primary():
     found={}
     for source,base in PRIMARY:
         try:html=fetch(base)
-        except Exception as e:print("primary skip",base,e,flush=True);continue
+        except Exception as e:print("primary skip",base,e,flush=True);FAILED_SOURCES.add(source);continue
         p=Links()
         try:p.feed(html)
         except:continue
@@ -327,8 +334,10 @@ def main():
     if not main_src and not supp:
         print("WARNING 兩來源皆0筆, 保留舊資料不覆蓋",flush=True)
         (root/"changes.txt").write_text("⚠️ 本次抓取 0 筆，已保留舊資料，請檢查來源網站。","utf-8");return
+    retained=[e for e in old_all if e.get("source") in FAILED_SOURCES]
+    if retained:print("retain old from failed sources",FAILED_SOURCES,len(retained),flush=True)
     uniq={}
-    for e in old_keep+list(supp.values())+list(main_src.values()):
+    for e in old_keep+retained+list(supp.values())+list(main_src.values()):
         k=re.sub(r"\W","",e["name"]);uniq[k]=merge_fill(uniq[k],e) if k in uniq else dict(e)
     today=date.today().isoformat();new_events=[]
     for k,e in uniq.items():
