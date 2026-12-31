@@ -18,7 +18,8 @@ PRIMARY=[
 QUERIES=["國小羽球錦標賽 報名 簡章","全國國小盃羽球 報名","台南 高雄 羽球錦標賽 國小 報名"]
 CITIES=["台南","臺南","高雄","嘉義","屏東","雲林","彰化","南投","台中","臺中","苗栗","新竹","桃園","新北","台北","臺北","基隆","台東","臺東","宜蘭","花蓮","澎湖","金門","馬祖"]
 NORM={"臺南":"台南","臺中":"台中","臺北":"台北","臺東":"台東"}
-MUST=["國小","國小盃","少年","學童","低年級","中年級","高年級","中小學","分齡","公開","全國"]
+MUST=["國小","國小盃","少年","青少年","學童","低年級","中年級","高年級","中小學","分齡","U9","U11","U13","未來之星"]
+INTL=["SUPER","馬來西亞","印度","印尼","德國","全英","瑞士","法國","日本公開","韓國公開","中國公開","香港公開","泰國公開","亞洲羽球","世界巡迴","丹麥","加拿大公開","澳洲公開","西班牙"]
 BAD=["營隊","招生","徵才","夏令營","冬令營","課程","講習","奪冠","摘金","封王","捷報","狂賀","恭喜","逆轉","決賽","晉級","賽果","頒獎","閉幕","落幕","衛冕","金牌","銀牌","銅牌","成績公告","秩序冊","賽程表","抽籤"]
 EVENT=re.compile(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽|分齡賽)")
 CTX=ssl._create_unverified_context()
@@ -31,8 +32,11 @@ def _get(url):
 def fetch(url):
     try: return _get(url)
     except Exception:
-        # 403/JS站備援: 經公開 reader 代理抓取 (回傳 markdown, 下方有解析)
-        return _get("https://r.jina.ai/"+url)
+        for proxy in ("https://api.allorigins.win/raw?url="+urllib.parse.quote(url,safe=""),
+                      "https://api.codetabs.com/v1/proxy?quest="+urllib.parse.quote(url,safe="")):
+            try: return _get(proxy)
+            except Exception: continue
+        raise
 def clean(s): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
 class Links(HTMLParser):
     def __init__(self): super().__init__(); self.out=[]; self.href=None; self.buf=[]
@@ -89,6 +93,7 @@ def primary():
         for href,title in p.out:
             if len(title)<6 or not EVENT.search(title): continue
             if any(k in title for k in BAD): continue
+            if any(k in title for k in INTL) and "國小" not in title: continue
             if "羽球" not in title and source=="MY Livescore" and not any(k in title for k in MUST): pass
             url=urllib.parse.urljoin(base,href)
             if urllib.parse.urlparse(url).path in ("","/"): continue  # 不連回網站首頁
@@ -115,6 +120,7 @@ def supplement(limit=9):
             desc=clean(it.findtext("description")); link=clean(it.findtext("link"))
             if "羽球" not in title+desc or not EVENT.search(title): continue
             if any(k in title for k in BAD): continue
+            if any(k in title for k in INTL) and "國小" not in title: continue
             if not any(k in title+desc for k in ["國小","少年","學童","低年級","中年級","高年級"]): continue
             if not any(k in title+desc for k in ["報名","簡章","規程","截止"]): continue
             e=make(title,link,desc,"輔助搜尋")
