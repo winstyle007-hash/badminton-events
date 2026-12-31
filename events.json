@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:02+08:00",
+  "updatedAt": "2027-01-01T07:01+08:00",
   "events": [
     {
       "city": "高雄",
@@ -28,33 +28,6 @@
       "format": "見簡章",
       "pdfUrl": "",
       "status": "已截止"
-    },
-    {
-      "city": "宜蘭",
-      "name": "2026亞洲壯年羽球錦標賽",
-      "dateStart": "2026-12-31",
-      "dateText": "2026/12/31 起（搜尋摘要，詳見簡章）",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "groups": "男單",
-      "grades": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "organizer": "見簡章",
-      "format": "見簡章",
-      "pdfUrl": "https://www.ctb.org.tw/upload/files/BWF 2026亞洲壯年羽球錦標賽羽球代表隊選拔賽_名單資料_V3.pdf",
-      "status": "報名中",
-      "info": "組別為 35歲男單、45歲男單 、取7 名 、需要打8名後排序以確認備取名單。 2. 每歲組共有7組可正式提報參賽 1. 亞壯公告名單如檔 隊名 姓名 性別 單位名稱 項目 組別 縣市 參賽資格 黑師傅 蘇致豪 男 久奈司體育事業有限公司 35歲組男子單打 年歲組 宜蘭縣 學美術",
-      "url": "https://www.ctb.org.tw/upload/files/BWF 2026亞洲壯年羽球錦標賽羽球代表隊選拔賽_名單資料_V3.pdf",
-      "source": "中華民國羽球協會",
-      "firstSeen": "2026-12-31",
-      "isNew": false
     },
     {
       "city": "苗栗",
@@ -270,26 +243,6 @@
       "status": "報名中",
       "info": "比賽日期：115 年 2 月 7 日~8 日（星期六~日）。 柒、比賽地點：臺南市永康國中活動中心(羽球場)。 捌、比賽組別： 一、國小中年級女生單打、國小中年級女生雙打 二、國小五年級女生單打、國小五年級女生雙打 三、國小六年級女生單打、國小六年級女生雙打 玖、報名資格： 一、",
       "url": "https://www.ctb.org.tw/upload/files/115年「永康盃」國小羽球錦標賽競賽規程.pdf",
-      "source": "中華民國羽球協會",
-      "firstSeen": "2026-12-31",
-      "isNew": false
-    },
-    {
-      "city": "新北",
-      "name": "2026第三屆國際未來之星盃羽球錦標賽",
-      "dateStart": "9999-12-31",
-      "dateText": "日期見簡章",
-      "deadline": "9999-12-31",
-      "fee": "見簡章",
-      "venue": "見簡章",
-      "groups": "見簡章",
-      "grades": [],
-      "organizer": "見簡章",
-      "format": "見簡章",
-      "pdfUrl": "https://www.ctb.org.tw/upload/files/2026第三屆囿際未來之星盃羽球錦標賽競賽規程.pdf",
-      "status": "報名中",
-      "info": "來源：中華民國羽球協會，組別與規程以簡章為準。",
-      "url": "https://www.ctb.org.tw/upload/files/2026第三屆囿際未來之星盃羽球錦標賽競賽規程.pdf",
       "source": "中華民國羽球協會",
       "firstSeen": "2026-12-31",
       "isNew": false
