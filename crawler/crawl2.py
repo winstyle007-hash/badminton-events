@@ -16,6 +16,7 @@ EVENT=re.compile(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽
 CTX=ssl._create_unverified_context()
 HDR={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36","Accept-Language":"zh-TW,zh;q=0.9"}
 def _get(url):
+    url=urllib.parse.quote(url,safe=":/?&=#%")
     req=urllib.request.Request(url,headers=HDR)
     with urllib.request.urlopen(req,timeout=25,context=CTX) as r:
         return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
@@ -195,11 +196,12 @@ def primary():
                 if any(k in title for k in INTL) and "國小" not in title:continue
                 ym=re.search(r"(20\d{2})",title)
                 if ym and int(ym.group(1))<date.today().year:continue
-                desc=""
-                try:desc=clean(fetch(url))[:15000]
-                except Exception as e:print("detail skip",url,e,flush=True)
+                desc="";pdf=url if url.lower().endswith(".pdf") else ""
+                if not pdf:
+                    try:desc=clean(fetch(url))[:15000]
+                    except Exception as e:print("detail skip",url,e,flush=True)
                 if not any(k in title+desc for k in MUST):continue
-                e=make(title,url,desc,source)
+                e=make(title,url,desc,source,pdf)
                 if e:found[re.sub(r"\W","",title)]=e;print("DEBUG CTB kept",title,url,flush=True)
             print("DEBUG CTB rows",n,flush=True)
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
