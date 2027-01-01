@@ -16,16 +16,9 @@ EVENT=re.compile(r"(盃|錦標賽|公開賽|邀請賽|排名賽|選拔賽|聯賽
 CTX=ssl._create_unverified_context()
 HDR={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36","Accept-Language":"zh-TW,zh;q=0.9"}
 def _get(url):
-    url=urllib.parse.quote(url,safe=":/?&=#%")
     req=urllib.request.Request(url,headers=HDR)
-    last=None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req,timeout=60,context=CTX) as r:
-                return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
-        except Exception as e:
-            last=e;print("fetch retry",attempt+1,url,e,flush=True)
-    raise last
+    with urllib.request.urlopen(req,timeout=25,context=CTX) as r:
+        return r.read().decode(r.headers.get_content_charset() or "utf-8","ignore")
 _pw=None;_browser=None
 def fetch_browser(url):
     global _pw,_browser
@@ -47,28 +40,10 @@ def fetch_browser(url):
             def set_select(text):
                 return pg.evaluate("""(t)=>{for(const s of document.querySelectorAll('select')){for(const o of s.options){if(o.text.trim()===t){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));return true}}}return false}""",text)
             print("select 羽球",set_select("羽球"),flush=True);pg.wait_for_timeout(3000)
-            html="";signup_urls=[];info_urls=[]
-            for yr in ("2027年","2026年"):
-                if not set_select(yr):continue
-                pg.wait_for_timeout(3000);html+=pg.content();print("select year",yr,flush=True)
-                for label,store in (("我要報名",signup_urls),("賽事連結",info_urls)):
-                 btns=pg.get_by_text(label,exact=True)
-                 n=btns.count();print("DEBUG MY buttons",label,yr,n,flush=True)
-                 for i in range(n):
-                    url=""
-                    try:
-                        btn=pg.get_by_text(label,exact=True).nth(i)
-                        try:
-                            with pg.context.expect_page(timeout=6000) as pop:
-                                btn.click(timeout=5000)
-                            page=pop.value;page.wait_for_timeout(2500);url=page.url;page.close()
-                        except Exception:
-                            pg.wait_for_timeout(2500)
-                            if "matches.html" not in pg.url:
-                                url=pg.url;pg.go_back();pg.wait_for_timeout(2500)
-                    except Exception as e:print("signup click fail",yr,i,e,flush=True)
-                    store.append(url);print("DEBUG MY",label,"url",yr,i,url,flush=True)
-            return html+"\n<!--SIGNUPURLS:"+json.dumps(signup_urls)+"--><!--INFOURLS:"+json.dumps(info_urls)+"-->"
+            html=""
+            for yr in ("2027年","2026年","2027","2026"):
+                if set_select(yr):pg.wait_for_timeout(3000);html+=pg.content();print("select year",yr,flush=True)
+            return html or pg.content()
         return pg.content()
     finally:pg.close()
 def fetch(url):
@@ -97,10 +72,7 @@ def parse_dates(text):
         try:out.append(date(int(y)+1911,int(m),int(d)))
         except:pass
     return sorted(set(out))
-PLACE={"永康":"台南","鳳山":"高雄","中壢":"桃園","板橋":"新北","新莊":"新北","三重":"新北","豐原":"台中","員林":"彰化","斗六":"雲林","竹北":"新竹","頭份":"苗栗","羅東":"宜蘭","玉里":"花蓮","關山":"台東"}
 def city_of(text):
-    for k,v in PLACE.items():
-        if k in text:return v
     hits=[(text.find(c),c) for c in CITIES if c in text]
     return NORM.get(min(hits)[1],min(hits)[1]) if hits else "全國"
 def info_of(desc,source):
@@ -118,11 +90,8 @@ def grab(text,kws,stop=60):
     return ""
 def venue_of(t):
     v=grab(t,["比賽地點","競賽地點","比賽場地","活動地點","地點"],50)
-    if v and any(k in v for k in ["館","場","中心","學校","國小","國中","大學","體育"]):
-        return re.sub(r"(男子組|女子組|男單|女單|國小組|公開組).*$","",v)
+    if v and any(k in v for k in ["館","場","中心","學校","國小","國中","大學","體育"]):return v
     m=re.search(r"([\u4e00-\u9fff]{2,20}(?:體育館|羽球館|活動中心|體育場))",t)
-    if m:return re.sub(r"(男子組|女子組|男單|女單|國小組|公開組).*$","",m.group(1))
-    m=re.search(r"賽事連結\s+\S+\s+(\S{2,30})\s+20\d{2}-",t)
     return m.group(1) if m else "見簡章"
 def fee_of(t):
     parts=[]
@@ -157,101 +126,23 @@ def make(name,url,desc,source,pdf=""):
         ds=parse_dates(text[m.start():m.start()+90])
         if ds:dl=ds[-1]
     return {"city":city_of(text),"name":name[:80],"dateStart":start.isoformat() if start else "9999-12-31",
-     "dateText":(start.strftime("%Y/%m/%d")+(" - "+dates[-1].strftime("%Y/%m/%d") if len(dates)>1 and (dates[-1]-start).days<=14 else " 起")+"（詳見簡章）") if start else "日期見簡章",
+     "dateText":start.strftime("%Y/%m/%d")+" 起（詳見簡章）" if start else "日期見簡章",
      "deadline":dl.isoformat() if dl else "9999-12-31","fee":fee_of(text),"venue":venue_of(text),
      "groups":groups_of(text),"grades":grades_of(text),"organizer":grab(text,["主辦單位","主辦"],30) or "見簡章",
      "format":format_of(text),"pdfUrl":pdf,
      "status":"已截止" if dl and dl<date.today() else ("即將截止" if dl and (dl-date.today()).days<=7 else "報名中"),
      "info":info_of(desc,source),"url":url,"source":source}
-
-def pdf_text(url):
-    url=urllib.parse.quote(url,safe=":/?&=#%")
-    req=urllib.request.Request(url,headers=HDR)
-    with urllib.request.urlopen(req,timeout=40,context=CTX) as r:data=r.read()
-    import sys
-    vendor=str(Path(__file__).resolve().parent/"vendor")
-    if vendor not in sys.path:sys.path.insert(0,vendor)
-    try:
-        from pypdf import PdfReader
-    except ImportError:
-        import subprocess
-        subprocess.check_call([sys.executable,"-m","pip","install","-q","--target",vendor,"pypdf"])
-        from pypdf import PdfReader
-    import io
-    reader=PdfReader(io.BytesIO(data))
-    return clean(" ".join((pg.extract_text() or "") for pg in reader.pages[:10]))
-FAILED_SOURCES=set()
 def primary():
     found={}
     for source,base in PRIMARY:
         try:html=fetch(base)
-        except Exception as e:print("primary skip",base,e,flush=True);FAILED_SOURCES.add(source);continue
+        except Exception as e:print("primary skip",base,e,flush=True);continue
         p=Links()
         try:p.feed(html)
         except:continue
         txt=clean(html);print("DEBUG",source,"text",txt[:600],flush=True)
         urls=sorted(set(re.findall(r'(?:href|onclick|data-[a-z-]+)=["\']([^"\']{3,120})',html)))
         print("DEBUG",source,"url-patterns",[u for u in urls if any(k in u for k in ("match","event","detail","id=",".html",".asp"))][:20],flush=True)
-        print("DEBUG",source,"link-titles",[(h[:60],t[:30]) for h,t in p.out if t][:25],flush=True)
-        if source=="MY Livescore":
-            m=re.search(r"<!--SIGNUPURLS:(.*?)-->",html,re.S)
-            signup=json.loads(m.group(1)) if m else []
-            m=re.search(r"<!--INFOURLS:(.*?)-->",html,re.S)
-            infourls=json.loads(m.group(1)) if m else []
-            opids=list(dict.fromkeys(re.findall(r"opid[=\"':\s]+(\d{4,})",html)))
-            print("DEBUG MY opids",opids[:20],flush=True)
-            pat=re.compile(r"(臺北市|新北市|基隆市|桃園市|新竹市|新竹縣|苗栗縣|臺中市|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|臺南市|高雄市|屏東縣|宜蘭縣|花蓮縣|臺東縣|澎湖縣|金門縣|連江縣)\s+羽球\s+(.+?)\s+我要報名")
-            for i,(city,title) in enumerate(pat.findall(txt)):
-                title=title.strip()
-                if any(k in title for k in BAD+INTL):continue
-                url=(signup[i] if i<len(signup) and signup[i] else
-                     f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids) else base)
-                desc=city+" "+title
-                detail_url=infourls[i] if i<len(infourls) and infourls[i] else url
-                if detail_url and "matches.html" not in detail_url:
-                    try:
-                        raw=fetch(detail_url);desc=city+" "+title+" "+clean(raw)[:15000]
-                        ct=clean(raw);print("DEBUG MY detail",title[:20],ct[:200],flush=True)
-                        print("DEBUG MY detail2",title[:20],ct[200:700],flush=True)
-                        if url and url!=detail_url:
-                            try:
-                                st=clean(fetch(url))
-                                for kw in ("截止","報名期間","報名日期","報名時間"):
-                                    i=st.find(kw)
-                                    if i>=0:print("DEBUG MY signup-seg",title[:20],st[max(0,i-40):i+100],flush=True);break
-                                desc+=" "+st[:8000]
-                            except Exception as ex:print("MY signup skip",ex,flush=True)
-                    except Exception as ex:print("MY detail skip",title[:20],ex,flush=True)
-                e=make(title,url,desc,source)
-                if e:e["city"]=NORM.get(city[:2],city[:2]);found[re.sub(r"\W","",title)]=e
-            print("DEBUG MY text-events",len(found),flush=True)
-        if source=="中華民國羽球協會":
-            rows=re.findall(r"<tr[^>]*>(.*?)</tr>",html,re.S|re.I)
-            n=0
-            for row in rows:
-                rtxt=clean(row)
-                m=re.search(r"((?:20\d{2}|1\d{2})[^&]{4,40}?(?:錦標賽|公開賽|分齡賽|聯賽))",rtxt)
-                if not m:continue
-                title=m.group(1).strip();n+=1
-                hrefs=re.findall(r'href=["\']([^"\']+)',row)
-                url=urllib.parse.urljoin(base,hrefs[-1]) if hrefs else base
-                if any(k in title for k in BAD):continue
-                if any(k in title for k in INTL) and "國小" not in title:continue
-                ym=re.search(r"(20\d{2})",title)
-                if ym and int(ym.group(1))<date.today().year:continue
-                desc="";pdf=url if url.lower().endswith(".pdf") else ""
-                if pdf:
-                    try:
-                        desc=pdf_text(url)[:15000]
-                        print("DEBUG PDF text",title[:20],desc[:300],flush=True)
-                    except Exception as e:print("pdf skip",url,e,flush=True)
-                if not pdf:
-                    try:desc=clean(fetch(url))[:15000]
-                    except Exception as e:print("detail skip",url,e,flush=True)
-                if not any(k in title+desc for k in MUST):continue
-                e=make(title,url,desc,source,pdf)
-                if e:found[re.sub(r"\W","",title)]=e;print("DEBUG CTB kept",title,url,flush=True)
-            print("DEBUG CTB rows",n,flush=True)
         cand=[t for h,t in p.out if len(t)>=6 and EVENT.search(t)]
         print("DEBUG",source,"links",len(p.out),"event-like",len(cand),"sample",cand[:8],flush=True)
         for href,title in p.out:
@@ -264,13 +155,11 @@ def primary():
             url=urllib.parse.urljoin(base,href)
             if urllib.parse.urlparse(url).path in ("","/"):continue
             if url.rstrip("/")==base.rstrip("/"):continue
-            desc="";pdf=url if url.lower().endswith(".pdf") else ""
+            desc="";pdf=""
             try:
-                if pdf:desc=pdf_text(url)[:15000]
-                else:
-                    raw=fetch(url);desc=clean(raw)[:15000]
-                    m=re.search(r'href=["\']([^"\']+\.pdf[^"\']*)',raw,re.I)
-                    if m:pdf=urllib.parse.urljoin(url,m.group(1))
+                raw=fetch(url);desc=clean(raw)[:15000]
+                m=re.search(r'href=["\']([^"\']+\.pdf[^"\']*)',raw,re.I)
+                if m:pdf=urllib.parse.urljoin(url,m.group(1))
             except Exception as e:print("detail skip",url,e,flush=True)
             if not any(k in title+desc for k in MUST):continue
             e=make(title,url,desc,source,pdf)
@@ -323,6 +212,29 @@ def notify(new_events):
             req=urllib.request.Request(hook,data=json.dumps({"text":msg}).encode(),headers={"Content-Type":"application/json"})
             urllib.request.urlopen(req,timeout=15)
         except Exception as e:print("notify fail",e,flush=True)
+# 使用者回報的正確簡章網址:種子清單 + repo 根目錄 corrections.json + GitHub Issues(url-fix)
+SEED_FIXES={"2027府城羽鋒盃全國羽球公開分齡錦標賽":"https://go.mylivescore.link/?opid=820952&openExternalBrowser=1"}
+def norm_name(n):return re.sub(r"\W","",n or "")
+def load_fixes(root):
+    fixes={norm_name(k):v for k,v in SEED_FIXES.items()}
+    try:
+        data=json.loads((root/"corrections.json").read_text("utf-8"))
+        for k,v in data.items():
+            if str(v).startswith("http"):fixes[norm_name(k)]=v
+    except Exception:pass
+    try:
+        req=urllib.request.Request("https://api.github.com/repos/winstyle007-hash/badminton-events/issues?state=open&per_page=100",
+            headers={"User-Agent":"badminton-crawler","Accept":"application/vnd.github+json"})
+        issues=json.loads(urllib.request.urlopen(req,timeout=30,context=CTX).read().decode("utf-8"))
+        for it in issues:
+            if "pull_request" in it:continue
+            body=it.get("body") or ""
+            m=re.search(r"賽事[:：]\s*(.+)\n.*?網址[:：]\s*(https?://\S+)",body,re.S)
+            if m:fixes[norm_name(m.group(1).strip())]=m.group(2).strip()
+        print("url fixes loaded",len(fixes),flush=True)
+    except Exception as e:print("url fixes from issues skip",e,flush=True)
+    return fixes
+
 def main():
     root=Path(__file__).resolve().parent.parent;p=root/"events.json";old_all=[]
     if p.exists():
@@ -335,10 +247,8 @@ def main():
     if not main_src and not supp:
         print("WARNING 兩來源皆0筆, 保留舊資料不覆蓋",flush=True)
         (root/"changes.txt").write_text("⚠️ 本次抓取 0 筆，已保留舊資料，請檢查來源網站。","utf-8");return
-    retained=[e for e in old_all if e.get("source") in FAILED_SOURCES]
-    if retained:print("retain old from failed sources",FAILED_SOURCES,len(retained),flush=True)
     uniq={}
-    for e in old_keep+retained+list(supp.values())+list(main_src.values()):
+    for e in old_keep+list(supp.values())+list(main_src.values()):
         k=re.sub(r"\W","",e["name"]);uniq[k]=merge_fill(uniq[k],e) if k in uniq else dict(e)
     today=date.today().isoformat();new_events=[]
     for k,e in uniq.items():
@@ -347,6 +257,10 @@ def main():
         if e["isNew"]:new_events.append(e)
         e.setdefault("grades",grades_of(e["name"]+" "+e.get("info","")))
         for f in ("groups","organizer","format","pdfUrl","status"):e.setdefault(f,"見簡章" if f!="pdfUrl" else "")
+    fixes=load_fixes(root)
+    for e in uniq.values():
+        u=fixes.get(norm_name(e["name"]))
+        if u and e.get("url")!=u:print("url corrected",e["name"],u,flush=True);e["url"]=u;e["urlCorrected"]=True
     events=sorted(uniq.values(),key=lambda e:e["dateStart"]);enrich(events)
     for e in events:
         if e["deadline"]!="9999-12-31":
