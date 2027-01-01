@@ -173,7 +173,7 @@ function render(){
    <a href="https://line.me/R/share?text=${encodeURIComponent(e.name+" "+e.url)}" target="_blank" rel="noopener">💬 分享 LINE</a>
    ${e.pdfUrl?`<a href="${esc(e.pdfUrl)}" target="_blank" rel="noopener">📄 簡章 PDF</a>`:""}
    <button data-map="${i}">🗺 地圖預覽</button><button data-check="${i}">✅ 報名清單</button>
-   <button data-img="${i}">🖼 分享圖</button>
+   <button data-img="${i}">🖼 分享圖</button><button data-fix="${i}">🛠 回報正確網址</button>
   </div><iframe class="mapframe" id="map${i}" loading="lazy"></iframe>
   <div class="checklist" id="check${i}">✅ 報名檢查清單<br>☐ 確認年級組別：${esc(e.groups||"見簡章")}<br>☐ 準備大頭照／選手資料<br>☐ 確認費用：${esc(e.fee)}<br>☐ 截止日前完成報名：${esc(e.deadline.startsWith("9999")?"見簡章":e.deadline)}<br>☐ 比賽地點交通：${esc(e.venue)}<br>☐ 下載簡章確認賽制：${esc(e.format||"見簡章")}</div>
   <div class="btnrow" style="display:none">
@@ -181,6 +181,17 @@ function render(){
   :`<div class="empty">? 找不到符合條件的賽事，試試其他關鍵字吧 ?</div>`;
  g.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const n=b.dataset.fav;favs.has(n)?favs.delete(n):favs.add(n);localStorage.setItem("favs",JSON.stringify([...favs]));render()});
  g.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>ics(list[+b.dataset.ics]));
+
+ g.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.fix];
+   const u=prompt("貼上「"+e.name+"」的正確簡章網址：",e.url);
+   if(!u)return;
+   if(!/^https?:\/\//.test(u.trim())){alert("網址要以 https:// 開頭");return}
+   const local=JSON.parse(localStorage.getItem("urlFixes")||"{}");local[e.name]=u.trim();
+   localStorage.setItem("urlFixes",JSON.stringify(local));e.url=u.trim();render();
+   alert("已更正！這台裝置立即生效。\n接著會開啟回報頁，按送出後網站下次自動更新時所有人都會更正。");
+   const title=encodeURIComponent("[網址更正] "+e.name);
+   const body=encodeURIComponent("賽事："+e.name+"\n正確網址："+u.trim()+"\n");
+   window.open("https://github.com/winstyle007-hash/badminton-events/issues/new?title="+title+"&body="+body,"_blank");});
  g.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>{const e=list[+b.dataset.map],f=document.getElementById("map"+b.dataset.map);
    f.src="https://www.google.com/maps?q="+encodeURIComponent(e.venue&&e.venue!=="見簡章"?e.venue:e.city)+"&output=embed";
    f.style.display=f.style.display==="block"?"none":"block"});
@@ -236,6 +247,14 @@ function updateStats(){
   b.onclick=()=>{q.value="";region="全部";render();window.scrollTo({top:600,behavior:"smooth"})}; }
  else b.style.display="none";
 }
-fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];ended=d.ended||[];updated=(d.updatedAt||"").replace("T"," ");updateStats();render()})
+
+const SEED_FIXES={"2027府城羽鋒盃全國羽球公開分齡錦標賽":"https://go.mylivescore.link/?opid=820952&openExternalBrowser=1"};
+const normName=n=>(n||"").replace(/[^\p{L}\p{N}]/gu,"");
+function applyFixes(list){
+ const local=JSON.parse(localStorage.getItem("urlFixes")||"{}");
+ const fixes={};for(const[k,v]of Object.entries({...SEED_FIXES,...local}))fixes[normName(k)]=v;
+ list.forEach(e=>{const u=fixes[normName(e.name)];if(u)e.url=u});
+}
+fetch("events.json?t="+Date.now()).then(r=>r.json()).then(d=>{events=d.events||[];ended=d.ended||[];applyFixes(events);applyFixes(ended);updated=(d.updatedAt||"").replace("T"," ");updateStats();render()})
  .catch(()=>{c.textContent="讀不到 events.json，請確認已部署到 GitHub Pages";});
 </script></body></html>
