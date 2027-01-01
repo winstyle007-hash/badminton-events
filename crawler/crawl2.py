@@ -223,7 +223,7 @@ def load_fixes(root):
             if str(v).startswith("http"):fixes[norm_name(k)]=v
     except Exception:pass
     try:
-        req=urllib.request.Request("https://api.github.com/repos/winstyle007-hash/badminton-events/issues?state=open&per_page=100",
+        req=urllib.request.Request("https://api.github.com/repos/winstyle007-hash/badminton-events/issues?state=all&per_page=100",
             headers={"User-Agent":"badminton-crawler","Accept":"application/vnd.github+json"})
         issues=json.loads(urllib.request.urlopen(req,timeout=30,context=CTX).read().decode("utf-8"))
         for it in issues:
