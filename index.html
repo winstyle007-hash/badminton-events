@@ -208,10 +208,10 @@ addEventListener("scroll",()=>document.getElementById("top").classList.toggle("s
 document.getElementById("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
 let fontScale=+localStorage.getItem("fontScale")||100;
-function applyFont(){document.documentElement.style.fontSize=fontScale+"%";localStorage.setItem("fontScale",fontScale)}
+function applyFont(){document.body.style.zoom=fontScale/100;localStorage.setItem("fontScale",fontScale)}
 applyFont();
-document.getElementById("fontUp").onclick=()=>{fontScale=Math.min(130,fontScale+10);applyFont()};
-document.getElementById("fontDown").onclick=()=>{fontScale=Math.max(85,fontScale-10);applyFont()};
+document.getElementById("fontUp").onclick=()=>{fontScale=Math.min(150,fontScale+10);applyFont()};
+document.getElementById("fontDown").onclick=()=>{fontScale=Math.max(70,fontScale-10);applyFont()};
 function drawShare(title,lines,filename){
  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d");
  x.fillStyle="#aee2ff";x.fillRect(0,0,1080,1350);
