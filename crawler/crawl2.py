@@ -227,7 +227,8 @@ def primary():
         if "羽球協會" in source:
             for m in re.finditer(r'href=["\']([^"\']+)["\'][^>]*>\s*活動官網',html):
                 before=clean(html[max(0,m.start()-900):m.start()])
-                names=re.findall(r"((?:20\d{2}|1\d{2}年)[^\s]{4,50}?(?:錦標賽|公開賽|邀請賽|盃)[^\s]{0,15})",before)
+                names=re.findall(r"((?:20\d{2}|1\d{2}\s*年).{4,55}?(?:錦標賽|公開賽|邀請賽))",before)
+                names=[n.split("活動官網")[-1].strip(" &nbsp;|｜") for n in names]
                 if not names:continue
                 title=names[-1].strip(" |｜")
                 print("DEBUG CTB candidate",title,m.group(1),flush=True)
