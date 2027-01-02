@@ -209,17 +209,17 @@ def primary():
             pairs=[]
             for card,u in click_urls:
                 m=re.search(r"(202[6-9][^|\n]{6,70}?(?:錦標賽|公開賽|邀請賽|分齡賽|盃)[^|\n]{0,20})",card or "")
-                if m and u:pairs.append((m.group(1).strip(),u))
+                if m and u:pairs.append((m.group(1).strip(),u,card))
             print("DEBUG MY pairs",pairs,flush=True)
-            if pairs:titles=[t for t,u in pairs]
+            if pairs:titles=[t for t,u,c in pairs]
             for i,title in enumerate(titles):
                 title=title.strip()
                 if any(k in title for k in BAD):continue
                 if any(k in title for k in INTL) and "國小" not in title:continue
                 url=(f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids)
                      else (pairs[i][1] if i<len(pairs) else base))
-                desc=""
-                try:desc=clean(fetch(url))[:15000]
+                desc=(pairs[i][2] if i<len(pairs) else "")
+                try:desc+=" "+clean(fetch(url))[:15000]
                 except Exception as e:print("detail skip",url,e,flush=True)
                 e=make(title,url,desc,source)
                 if e:found[re.sub(r"\W","",title)]=e
