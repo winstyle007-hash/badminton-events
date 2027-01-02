@@ -223,6 +223,22 @@ def primary():
                 except Exception as e:print("detail skip",url,e,flush=True)
                 e=make(title,url,desc,source)
                 if e:found[re.sub(r"\W","",title)]=e
+
+        if "羽球協會" in source:
+            for m in re.finditer(r'href=["\']([^"\']+)["\'][^>]*>\s*活動官網',html):
+                before=clean(html[max(0,m.start()-900):m.start()])
+                names=re.findall(r"((?:20\d{2}|1\d{2}年)[^\s]{4,50}?(?:錦標賽|公開賽|邀請賽|盃)[^\s]{0,15})",before)
+                if not names:continue
+                title=names[-1].strip(" |｜")
+                print("DEBUG CTB candidate",title,m.group(1),flush=True)
+                if any(k in title for k in BAD+INTL):continue
+                if not any(k in title for k in MUST):continue
+                url=urllib.parse.urljoin(base,m.group(1).replace("&amp;","&"))
+                desc=""
+                try:desc=clean(fetch(url))[:15000]
+                except Exception as e:print("detail skip",url,e,flush=True)
+                e=make(title,url,desc,source)
+                if e:found[re.sub(r"\W","",title)]=e
         print(source,base,"cumulative",len(found),flush=True)
     return found
 def supplement(limit=9):
