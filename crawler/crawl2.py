@@ -137,11 +137,9 @@ def my_click_urls():
     """逐張點 MY Livescore 卡片的我要報名,攔截跳轉網址(含 opid)"""
     urls=[]
     try:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as pw:
-            try:browser=pw.chromium.launch(channel="msedge",headless=False,args=["--disable-blink-features=AutomationControlled"])
-            except Exception:browser=pw.chromium.launch(headless=False,args=["--disable-blink-features=AutomationControlled"])
-            pg=browser.new_page(locale="zh-TW")
+        if _browser is None:fetch_browser("https://mylivescore.tw/matches.html")
+        if True:
+            pg=_browser.new_page(locale="zh-TW")
             pg.goto("https://mylivescore.tw/matches.html",timeout=45000,wait_until="domcontentloaded")
             pg.wait_for_timeout(4000)
             try:pg.get_by_text("報名中",exact=True).first.click(timeout=5000);pg.wait_for_timeout(2000)
@@ -160,7 +158,7 @@ def my_click_urls():
                     print("MY click fail",i,e,flush=True);urls.append("")
                     if "matches.html" not in pg.url:
                         urls[-1]=pg.url;pg.go_back();pg.wait_for_timeout(2000)
-            browser.close()
+            pg.close()
     except Exception as e:print("my_click_urls fail",e,flush=True)
     return urls
 
