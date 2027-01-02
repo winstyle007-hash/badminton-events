@@ -149,15 +149,19 @@ def my_click_urls():
             btns=pg.get_by_text("我要報名")
             n=btns.count();print("MY click buttons",n,flush=True)
             for i in range(n):
+                card=""
+                try:card=btns.nth(i).evaluate("""el=>{let n=el;for(let k=0;k<8&&n;k++){const t=n.innerText||'';if(t.includes('我要報名')&&t.length>10&&t.length<300)return t;n=n.parentElement}return ''}""")
+                except Exception:pass
+                print("MY card",i,card.replace(chr(10)," | ")[:160],flush=True)
                 try:
                     with pg.expect_popup(timeout=6000) as pop:
                         btns.nth(i).click(timeout=5000)
                     popup=pop.value;popup.wait_for_load_state("domcontentloaded",timeout=15000)
-                    urls.append(popup.url);print("MY click url",i,popup.url,flush=True);popup.close()
+                    urls.append((card,popup.url));print("MY click url",i,popup.url,flush=True);popup.close()
                 except Exception as e:
-                    print("MY click fail",i,e,flush=True);urls.append("")
+                    print("MY click fail",i,e,flush=True);urls.append((card,""))
                     if "matches.html" not in pg.url:
-                        urls[-1]=pg.url;pg.go_back();pg.wait_for_timeout(2000)
+                        urls[-1]=(card,pg.url);pg.go_back();pg.wait_for_timeout(2000)
             pg.close()
     except Exception as e:print("my_click_urls fail",e,flush=True)
     return urls
@@ -202,16 +206,21 @@ def primary():
             print("DEBUG MY fallback titles",titles,"opids",opids,flush=True)
             click_urls=my_click_urls() if not opids else []
             print("DEBUG MY click_urls",click_urls,flush=True)
+            pairs=[]
+            for card,u in click_urls:
+                m=re.search(r"(202[6-9][^|\n]{6,70}?(?:錦標賽|公開賽|邀請賽|分齡賽|盃)[^|\n]{0,20})",card or "")
+                if m and u:pairs.append((m.group(1).strip(),u))
+            print("DEBUG MY pairs",pairs,flush=True)
+            if pairs:titles=[t for t,u in pairs]
             for i,title in enumerate(titles):
                 title=title.strip()
                 if any(k in title for k in BAD):continue
                 if any(k in title for k in INTL) and "國小" not in title:continue
                 url=(f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids)
-                     else (click_urls[i] if i<len(click_urls) and click_urls[i] else base))
+                     else (pairs[i][1] if i<len(pairs) else base))
                 desc=""
                 try:desc=clean(fetch(url))[:15000]
                 except Exception as e:print("detail skip",url,e,flush=True)
-                if not any(k in title+desc for k in MUST):continue
                 e=make(title,url,desc,source)
                 if e:found[re.sub(r"\W","",title)]=e
         print(source,base,"cumulative",len(found),flush=True)
