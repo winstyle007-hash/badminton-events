@@ -133,6 +133,37 @@ def make(name,url,desc,source,pdf=""):
      "format":format_of(text),"pdfUrl":pdf,
      "status":"已截止" if dl and dl<date.today() else ("即將截止" if dl and (dl-date.today()).days<=7 else "報名中"),
      "info":info_of(desc,source),"url":url,"source":source}
+def my_click_urls():
+    """逐張點 MY Livescore 卡片的我要報名,攔截跳轉網址(含 opid)"""
+    urls=[]
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            try:browser=pw.chromium.launch(channel="msedge",headless=False,args=["--disable-blink-features=AutomationControlled"])
+            except Exception:browser=pw.chromium.launch(headless=False,args=["--disable-blink-features=AutomationControlled"])
+            pg=browser.new_page(locale="zh-TW")
+            pg.goto("https://mylivescore.tw/matches.html",timeout=45000,wait_until="domcontentloaded")
+            pg.wait_for_timeout(4000)
+            try:pg.get_by_text("報名中",exact=True).first.click(timeout=5000);pg.wait_for_timeout(2000)
+            except Exception:pass
+            pg.evaluate("""()=>{for(const s of document.querySelectorAll('select')){for(const o of s.options){if(o.text.trim()==='羽球'){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}}}}""")
+            pg.wait_for_timeout(3000)
+            btns=pg.get_by_text("我要報名")
+            n=btns.count();print("MY click buttons",n,flush=True)
+            for i in range(n):
+                try:
+                    with pg.expect_popup(timeout=6000) as pop:
+                        btns.nth(i).click(timeout=5000)
+                    popup=pop.value;popup.wait_for_load_state("domcontentloaded",timeout=15000)
+                    urls.append(popup.url);print("MY click url",i,popup.url,flush=True);popup.close()
+                except Exception as e:
+                    print("MY click fail",i,e,flush=True);urls.append("")
+                    if "matches.html" not in pg.url:
+                        urls[-1]=pg.url;pg.go_back();pg.wait_for_timeout(2000)
+            browser.close()
+    except Exception as e:print("my_click_urls fail",e,flush=True)
+    return urls
+
 def primary():
     found={}
     for source,base in PRIMARY:
@@ -171,11 +202,14 @@ def primary():
             titles=re.findall(r"羽球\s+(202[6-9][^我]{6,70}?)\s+我要報名",txt2)
             opids=list(dict.fromkeys(re.findall(r"opid[=:\\'\"]+(\d{5,})",html)))
             print("DEBUG MY fallback titles",titles,"opids",opids,flush=True)
+            click_urls=my_click_urls() if not opids else []
+            print("DEBUG MY click_urls",click_urls,flush=True)
             for i,title in enumerate(titles):
                 title=title.strip()
                 if any(k in title for k in BAD):continue
                 if any(k in title for k in INTL) and "國小" not in title:continue
-                url=f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids) else base
+                url=(f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids)
+                     else (click_urls[i] if i<len(click_urls) and click_urls[i] else base))
                 desc=""
                 try:desc=clean(fetch(url))[:15000]
                 except Exception as e:print("detail skip",url,e,flush=True)
