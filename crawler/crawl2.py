@@ -58,7 +58,8 @@ def clean(s):
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.out=[];self.href=None;self.buf=[]
     def handle_starttag(self,t,a):
-        if t=="a":self.href=dict(a).get("href");self.buf=[]
+        if t=="a":d=dict(a);self.href=d.get("href");self.buf=[d.get("title") or ""]
+        if t=="img" and self.href is not None:self.buf.append(dict(a).get("alt") or "")
     def handle_data(self,d):
         if self.href is not None:self.buf.append(d)
     def handle_endtag(self,t):
@@ -164,6 +165,23 @@ def primary():
             if not any(k in title+desc for k in MUST):continue
             e=make(title,url,desc,source,pdf)
             if e:found[re.sub(r"\W","",title)]=e
+
+        if not cand and "MY Livescore" in source:
+            txt2=clean(html)
+            titles=re.findall(r"羽球\s+(202[6-9][^我]{6,70}?)\s+我要報名",txt2)
+            opids=list(dict.fromkeys(re.findall(r"opid[=:\\'\"]+(\d{5,})",html)))
+            print("DEBUG MY fallback titles",titles,"opids",opids,flush=True)
+            for i,title in enumerate(titles):
+                title=title.strip()
+                if any(k in title for k in BAD):continue
+                if any(k in title for k in INTL) and "國小" not in title:continue
+                url=f"https://go.mylivescore.link/?opid={opids[i]}&openExternalBrowser=1" if i<len(opids) else base
+                desc=""
+                try:desc=clean(fetch(url))[:15000]
+                except Exception as e:print("detail skip",url,e,flush=True)
+                if not any(k in title+desc for k in MUST):continue
+                e=make(title,url,desc,source)
+                if e:found[re.sub(r"\W","",title)]=e
         print(source,base,"cumulative",len(found),flush=True)
     return found
 def supplement(limit=9):
